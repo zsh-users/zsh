@@ -2083,6 +2083,10 @@
 
 	* unposted: Config/version.mk: Update for 5.9
 
+2022-05-14  Bart Schaefer  <schaefer@zsh.org>
+
+	* 50229: NEWS: Typo
+
 2022-05-11  Jun-ichi Takimoto  <takimoto-j@kba.biglobe.ne.jp>
 
 	* 50192: Src/openssh_bsd_setres_id.c: use set{u,g}id() instead of
