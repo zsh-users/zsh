@@ -2039,6 +2039,10 @@
 
 	* 50359: Src/builtin.c: fix bad sticky-emulation in "functions -c"
 
+2022-06-08  Bart Schaefer  <schaefer@zsh.org>
+
+	* 50341: Src/parse.c: disallow here-doc markers containing newline
+
 2022-06-03  Jun-ichi Takimoto  <takimoto-j@kba.biglobe.ne.jp>
 
 2022-06-02  Bart Schaefer  <schaefer@zsh.org>
