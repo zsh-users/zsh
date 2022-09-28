@@ -1958,6 +1958,9 @@
 
 2022-09-28  Eric Cook  <llua@gmx.com>
 
+	* Bart Schaefer: 50399: Completion/Base/Widget/_complete_debug
+	Properly local scope PS4 change
+
 	* 50695: Completion/Unix/Command/_mysql_utils add --protocol
 	option
 
