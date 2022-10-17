@@ -1956,6 +1956,11 @@
 	* Wesley Schwengle: 50736: Src/Zle/compmatch.c: silence
 	use-after-free waring (gcc-12.2)
 
+2022-10-17  Peter Stephenson  <p.stephenson@samsung.com>
+
+	* 50786: Functions/Misc/add-zle-hook-widget: make match
+	etc. local when used in styles.
+
 2022-09-28  Eric Cook  <llua@gmx.com>
 
 	* Bart Schaefer: 50399: Completion/Base/Widget/_complete_debug
