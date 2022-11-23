@@ -1898,6 +1898,11 @@
 	* 51079: Src/params.c, Test/D06subscript.ztst: metafy sep in the
 	array subscript flag (s:sep:) so that sep can contain \0 etc.
 
+2022-11-23  Daniel Shahaf  <d.s@daniel.shahaf.name>
+
+	* unposted (cf. 51016): Test/C01arith.ztst: Add a test case
+	for underscore-followed-by-digits in math context.
+
 2022-11-17  Oliver Kiddle  <opk@zsh.org>
 
 	* unposted (c.f. Norikatsu Shigemura: github #96):
