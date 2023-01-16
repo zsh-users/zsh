@@ -1824,6 +1824,12 @@
 
 	* 51313: Completion/Unix/Command/_git: fix "git rerere forget"
 
+2023-01-16  Peter Stephenson  <p.stephenson@samsung.com>
+
+	* 51278: Src/params.c, Test/D06subscript.ztst: result of (i)
+	subscript flag with zero-length string was inconsistent with
+	other cases.
+
 2023-01-11  Oliver Kiddle  <opk@zsh.org>
 
 	* Jörg Sommer: 51256: Completion/Unix/Command/_git:
