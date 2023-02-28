@@ -1466,6 +1466,9 @@
 
 2023-10-16  Mikael Magnusson  <mikachu@gmail.com>
 
+	* 51490: Src/Zle/computil.c: Use time_t for lastt which stores
+	result of time(0)
+
 	* 52056: Completion/Unix/Command/_sccs: _sccs: don't handle
 	subcommands in main namespace
 
