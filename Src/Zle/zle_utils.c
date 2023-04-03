@@ -513,12 +513,13 @@ stringaszleline(char *instr, int incs, int *outll, int *outsz, int *outcs)
 	*outll = outptr - outstr;
 	outstr[*outll] = ZWC('\0');
     } else {
+	*outstr = ZWC('\0');
 	*outll = 0;
 	if (outcs)
 	    *outcs = 0;
     }
 #else
-    memcpy(outstr, instr, ll);
+    strcpy(outstr, instr);
     *outll = ll;
     if (outcs)
 	*outcs = incs;
