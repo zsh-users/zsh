@@ -1682,6 +1682,11 @@
 	* github #98: Vidhan Bhatt: Completion/Darwin/Command/_shortcuts:
 	feat: add `shortcuts` completions
 
+2023-05-13  Peter Stephenson  <p.w.stephenson@ntlworld.com>
+
+	* 51722: Src/Modules/parameter.c: Add safety to extracting
+	elements of $historywords.
+
 2023-05-11  Bart Schaefer  <schaefer@zsh.org>
 
 	* users/29070: Src/Zle/zle_tricky.c: clean up tokens in cmdstr
