@@ -1606,6 +1606,9 @@
 
 2023-07-26  Bart Schaefer  <schaefer@zsh.org>
 
+	* 51950 (tweak per 51949): Src/Zle/zle_main.c: correct Thingy
+	refcount in raw_getbyte()
+
 	* Shohei YOSHIDA: 51979: Completion/Linux/Command/_free: Update
 	free completion for procps-ng version 4.0.3
 
