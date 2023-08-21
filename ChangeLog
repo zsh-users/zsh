@@ -1562,6 +1562,12 @@
 	* Shohei YOSHIDA: 52034: Completion/Unix/Command/_sqlite:
 	update for version 3.42.0
 
+2023-08-22  Peter Stephenson  <p.stephenson@samsung.com>
+
+	* Nojus Gudinavičius: users/29175: Src/Zle/zle_hist.c: don't
+	need to forget edits if none were made, avoiding loop over
+	entire history.
+
 2023-08-21  Jun-ichi Takimoto  <takimoto-j@kba.biglobe.ne.jp>
 
 	* Shohei YOSHIDA: 52059 (+52070): Completion/Unix/Command/_scons:
