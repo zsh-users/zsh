@@ -1524,6 +1524,10 @@
 	parameter expansion flag for bad math expressions and out-of-
 	range characters
 
+2023-09-10  Bart Schaefer  <schaefer@zsh.org>
+
+	* 52125: Src/exec.c: getoutput() must not free() gettempname()
+
 2023-09-07  Jun-ichi Takimoto  <takimoto-j@kba.biglobe.ne.jp>
 
 	* 52114: Completion/Unix/Command/_nice: improve _nice (support
