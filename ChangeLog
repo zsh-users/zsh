@@ -1488,6 +1488,10 @@
 	Completion/Unix/Type/_diff_options:
 	update completions for FreeBSD 14
 
+2023-10-05  Bart Schaefer  <schaefer@zsh.org>
+
+	* 52204: Src/parse.c: fix unmeta() thinko from 52193
+
 2023-10-01  Bart Schaefer  <schaefer@zsh.org>
 
 	* 52193: Src/init.c, Src/params.c, Src/utils.c: metafy USERNAME
