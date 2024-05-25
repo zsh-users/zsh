@@ -1200,6 +1200,8 @@
 
 2024-05-24  Bart Schaefer  <schaefer@zsh.org>
 
+	* users/29882: Etc/FAQ.yo: Explain $RANDOM predictability
+
 	* 52904: Completion/Unix/Command/_git: Improve quoting of paths
 	passed via _call_program to "git ls-files"
 
