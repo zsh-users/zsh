@@ -1186,6 +1186,10 @@
 
 2024-08-03  Eric Cook  <llua@gmx.com>
 
+2024-07-04  Jun-ichi Takimoto  <takimoto-j@kba.biglobe.ne.jp>
+
+	* 52985: Src/exec.c: avoid adding original param to restorelist
+
 	* 52989: Completion/Unix/Command/_rsync,
 	Completion/Unix/Type/_remote_files: support rsync 3.2.4+ remote
 	filename handling.
