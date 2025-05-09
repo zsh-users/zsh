@@ -945,6 +945,11 @@
 
 2025-05-13  dana@dana.is  <dana@dana.is>
 
+2025-05-09  Peter Stephenson  <p.stephenson@samsung.com>
+
+	* 53532: INSTALL, configure.ac: mark --enable-zsh-mem option
+	as deprecated.
+
 	* 53588 (tweaked): Src/Modules/system.c, Test/V14system.ztst:
 	make `zsystem flock` handle optargs in the same word
 
