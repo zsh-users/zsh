@@ -855,6 +855,11 @@
 
 2025-08-04  Jun-ichi Takimoto  <takimoto-j@kba.biglobe.ne.jp>
 
+2025-06-10  Peter Stephenson  <p.stephenson@samsung.com>
+
+	* 53738: Src/parse.c: memory leak in here doc in failed command
+	substitution.
+
 	* Dima Kogan: 53824: Completion/Debian/Command/_sbuild: short
 	options with arg should be "-c arg" (not "-c=arg")
 
