@@ -855,6 +855,11 @@
 
 2025-08-04  Jun-ichi Takimoto  <takimoto-j@kba.biglobe.ne.jp>
 
+2025-07-13  Bart Schaefer  <schaefer@zsh.org>
+
+	* 53820: Src/hist.c: detect integer overflow when parsing
+	history word designators.
+
 2025-06-10  Peter Stephenson  <p.stephenson@samsung.com>
 
 	* 53738: Src/parse.c: memory leak in here doc in failed command
