@@ -14,6 +14,9 @@
 
 2026-07-08  dana  <dana@dana.is>
 
+	* 54915 (tweaked): Completion/Darwin/Command/_open,
+	Completion/Darwin/Type/_retrieve_mac_apps: complete --args, etc
+
 	* 54913: Completion/Base/Utility/_numbers: pass -r and -R to
 	compadd
 
