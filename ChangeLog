@@ -216,6 +216,11 @@
 	* 54939: Completion/Unix/Command/_sudo: fix handling of envvar
 	assignments
 
+2026-07-11  dana  <dana@dana.is>
+
+	* 54926: Completion/Base/Core/_main_complete: mark some
+	parameters as global
+
 2026-07-09  dana  <dana@dana.is>
 
 	* unposted: Completion/Unix/Command/_grep: fix freebsd grep
