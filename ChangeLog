@@ -1,3 +1,8 @@
+2026-07-15  dana  <dana@dana.is>
+
+	* Shohei YOSHIDA: 54933: Completion/Darwin/Command/_nettop:
+	Correct interface type name in nettop
+
 2026-07-12  dana  <dana@dana.is>
 
 	* unposted: Config/version.mk: post-release version bump
