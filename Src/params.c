@@ -3423,6 +3423,15 @@ setaparam(char *s, char **aval)
     return assignaparam(s, aval, ASSPM_WARN);
 }
 
+/* This stores the strings from the list in an array. */
+
+/**/
+mod_export void
+set_list_array(char *name, LinkList l)
+{
+    setaparam(name, zlinklist2array(l, 1));
+}
+
 /**/
 mod_export Param
 sethparam(char *s, char **val)

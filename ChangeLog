@@ -1,3 +1,8 @@
+2026-12-03  Oliver Kiddle  <opk@zsh.org>
+
+	* dana: 54968: Modules/zutil.mdd, Zle/compcore.c, params.c:
+	remove zparseopts' dependence on zle
+
 2026-11-25  Oliver Kiddle  <opk@zsh.org>
 
 	* 55293, reported by Todd Bruss: Src/Zle/computil.c, Src/prompt.c:
