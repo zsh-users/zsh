@@ -1939,15 +1939,6 @@ set_comp_sep(void)
     return 0;
 }
 
-/* This stores the strings from the list in an array. */
-
-/**/
-mod_export void
-set_list_array(char *name, LinkList l)
-{
-    setaparam(name, zlinklist2array(l, 1));
-}
-
 /* Get the words from a variable or a (list of words). */
 
 /**/

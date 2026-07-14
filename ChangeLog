@@ -1,3 +1,8 @@
+2026-12-03  Oliver Kiddle  <opk@zsh.org>
+
+	* dana: 54968: Modules/zutil.mdd, Zle/compcore.c, params.c:
+	remove zparseopts' dependence on zle
+
 2026-11-29  Mikael Magnusson  <mikachu@gmail.com>
 
 	* 55305: Src/Modules/tcp.c: fix harmless warning about char as
