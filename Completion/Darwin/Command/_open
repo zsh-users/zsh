@@ -53,11 +53,10 @@ _open() {
       ;;
     bundle-ids)
       autoload -Uz zargs
-      _retrieve_mac_apps
-      tmp=( $_mac_apps )
+      _mac_applications -f0 tmp
       tmp=( ${(0)"$(
-        _call_program bundle-ids \
-          zargs -n300 -P2 -- ${(@q)tmp} -- mdls -rn kMDItemCFBundleIdentifier
+        _call_program -q bundle-ids \
+          zargs -r -- $tmp -- mdls -rn kMDItemCFBundleIdentifier
       )"} )
       tmp=( ${(@)tmp:#\(null\)} com.apple.TextEdit )
       _describe -t bundle-identifier 'bundle identifier' tmp && ret=0
@@ -65,7 +64,7 @@ _open() {
     arguments)
       local app exe
 
-      _retrieve_mac_apps
+      _mac_applications -f0 tmp
 
       # resolve bundle id or app name to path
       if (( $+opt_args[-b] )); then

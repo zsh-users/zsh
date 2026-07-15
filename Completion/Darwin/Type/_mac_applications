@@ -1,7 +1,57 @@
 #autoload
 
-_retrieve_mac_apps
+# complete names of macos applications
+# -0 <name>  like -O, but return all possible matches
+# -a         keep .app extension
+# -f         keep full path + extension
 
-local expl
+local -a ca_opts expl apps ign_pats
+local -A opth
+
+zparseopts -A opth -D -F - \
+  {1,2,A+:,D+:,J+:,M+:,o+:,O+:,P+:,q+,r+:,R+:,S+:,V+:,x+:,X+:}=ca_opts \
+  0: a f \
+|| return
+
+apps=( ${(f)"$(
+  _call_program -q application-bundles \
+    mdfind "kMDItemContentType == 'com.apple.application-bundle'"
+)"} )
+
+# fall-back in case spotlight is disabled or something. 20 is arbitrary
+(( $#apps < 20 )) && apps+=(
+  {,/System,$HOME}/Applications/*.app(#qNoN-/)
+  {,/System,$HOME}/Applications/^*.app/*.app(#qNoN-/)
+  /Applications/Xcode.app/Contents/{,Developer/}Applications/*.app(#qNoN-/)
+  /System/Library/CoreServices/*.app(#qNoN-/)
+)
+
+# filter out some false positives. it's not clear to me what the search path is
+# for these, whether it varies between e.g. open and defaults. but these don't
+# seem useful in any case
+ign_pats=(
+  '/Library/Apple/System/Library/(|Private)Frameworks/*'
+  '/Library/Developer/CommandLineTools/*'
+  '/Library/Image Capture/*'
+  '/Library/PrivilegedHelperTools/*'
+  '/System/Library/Classroom/*'
+  /System/Library/CoreServices/liquiddetectiond.app # not a real app
+  '/System/Library/(|Private)Frameworks/*'
+  '/Users/*/Library/Application Support/*/Profiles/*/storage/*' # firefox garbage
+  '/Users/*/Library/HTTPStorages/*'
+)
+apps=( ${apps:#(${(j<|>)~ign_pats})} )
+
+if (( $+opth[-a] )); then
+  apps=( ${(@)apps:t} )
+elif (( ! $+opth[-f] )); then
+  apps=( ${(@)${(@)apps:t}%.app} )
+fi
+
+(( $+opth[-0] )) && {
+  trap "${opth[-0]}=( ${(j< >)${(@q+)apps}} )" EXIT
+  return $(( ! $#apps ))
+}
+
 _wanted commands expl 'macOS application' \
-    compadd "$@" - "${(@)${_mac_apps[@]:t}%.app}"
+  compadd "${(@)ca_opts}" -a - apps
