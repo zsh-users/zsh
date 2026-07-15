@@ -8148,10 +8148,20 @@ __git_tree_files () {
 
 (( $+functions[__git_remote_repositories] )) ||
 __git_remote_repositories () {
-  if compset -P '*:'; then
+  if compset -P ssh://; then
+    if compset -P 1 '*/'; then
+      _remote_files -h ${${${IPREFIX#*//}#*@}%/} -W / -/ -- ssh
+    else
+      compset -P '*@'
+      _ssh_hosts -r/ -S/
+    fi
+  elif [[ $PREFIX == *://* ]]; then
+    _urls
+  elif compset -P '*:'; then
     _remote_files -/ -- ssh
   else
-    _ssh_hosts -S:
+    compset -P '*@'
+    _ssh_hosts -r: -S:
   fi
 }
 

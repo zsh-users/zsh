@@ -1,5 +1,8 @@
 2026-12-03  Oliver Kiddle  <opk@zsh.org>
 
+	* dana: 54972: Completion/Unix/Command/_git: don't try remote
+	file completion with non-ssh URI schemes
+
 	* dana: 54968: Modules/zutil.mdd, Zle/compcore.c, params.c:
 	remove zparseopts' dependence on zle
 
