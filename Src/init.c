@@ -790,6 +790,8 @@ init_term(void)
     static char termbuf[2048];	/* the termcap buffer */
 #endif
 
+    termflags &= ~TERM_NOCOLOUR;
+
     if (!*term) {
 	termflags |= TERM_UNKNOWN;
 	return 0;
@@ -837,6 +839,8 @@ init_term(void)
 	tclines = tgetnum("li");
 	tccolumns = tgetnum("co");
 	tccolours = tgetnum("Co");
+
+	termflags |= tccolours <= 0 ? TERM_NOCOLOUR : 0;
 
 	/* if there's no termcap entry for cursor up, use single line mode: *
 	 * this is flagged by termflags which is examined in zle_refresh.c  *
@@ -893,6 +897,8 @@ init_term(void)
 	/* rprompt_indent = ((hasam && !hasbw) || hasye || !tccan(TCLEFT)); */
 
 	/* if there's no termcap entry for italics, use CSI 3 m */
+	/* note that these have no effect on TERM=dumb due to the check for */
+	/* TERM_NOUP in tsetcap() */
 	if (!tccan(TCITALICSBEG)) {
 	    zsfree(tcstr[TCITALICSBEG]);
 	    tcstr[TCITALICSBEG] = ztrdup("\033[3m");

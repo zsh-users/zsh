@@ -222,6 +222,14 @@ and may work if the system supports them.
 enditem()
 
 subsect(Visual Effects)
+These sequences affect the way text is displayed.  Where applicable,
+their behaviour depends on the capabilities supported by the terminal
+type currently in use (normally dictated by the tt(TERM) environment
+variable).  For example, the terminal type tt(dumb) doesn't support
+underline, so `tt(TERM=dumb print -P %Utest%u)' prints the unformatted
+string `tt(test)'.  This can be exploited to conditionally disable
+colours and styling in scripts.
+
 startitem()
 item(tt(%B) LPAR()tt(%b)RPAR())(
 Start (stop) boldface mode.

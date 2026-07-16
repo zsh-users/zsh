@@ -1,5 +1,8 @@
 2026-12-03  Oliver Kiddle  <opk@zsh.org>
 
+	* dana: 54977: Doc/Zsh/prompt.yo, Src/init.c, Src/prompt.c, Src/zsh.h,
+	Test/D01prompt.ztst: trust when termcap says we have no colour
+
 	* dana: 54975: Completion/Darwin/Command/_open,
 	Completion/Darwin/Type/_mac_applications,
 	Completion/Darwin/Type/_retrieve_mac_apps: simplify and merge

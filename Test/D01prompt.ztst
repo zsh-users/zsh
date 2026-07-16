@@ -283,3 +283,18 @@
 -fD:RPS1 and RPROMPT are aliases (regression from 5.0.6) (workers/49600)
 >foo foo
 >bar bar
+
+  if
+    zmodload -s zsh/terminfo &&
+    ( TERM=xterm-color; (( terminfo[colors] >= 8 )) ) &&
+    ( TERM=dumb;        (( terminfo[colors] <= 0 )) )
+  then
+    str='%B %S %U %1F %2K test %k %f %u %s %b'
+    for 1 in xterm-color dumb not-a-real-terminal; do (
+      TERM=$1 print -Pr - $str | grep -q $'\e' && print -r - $1 has colours
+    ) 2> /dev/null; done
+  else
+    ZTST_skip="missing terminfo module or can't trust database"
+  fi
+-:unknown/dumb terminal suppresses text style attributes
+>xterm-color has colours

@@ -2444,6 +2444,9 @@ set_colour_attribute(zattr atr, int fg_bg, int flags)
     int colour, tc, def, use_truecolor;
     int is_default_zle_highlight = 1;
 
+    if (termflags & (TERM_UNKNOWN | TERM_NOCOLOUR))
+	return;
+
     if (fg_bg == COL_SEQ_FG) {
 	colour = txtchangeget(atr, TXT_ATTR_FG_COL);
 	tc = TCFGCOLOUR;

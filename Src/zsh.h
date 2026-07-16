@@ -2636,6 +2636,7 @@ struct ttyinfo {
 #define TERM_NOUP	0x04	/* terminal has no up capability */
 #define TERM_SHORT	0x08	/* terminal is < 3 lines high */
 #define TERM_NARROW	0x10	/* terminal is < 3 columns wide */
+#define TERM_NOCOLOUR	0x20	/* terminal is known but has no colour */
 
 /* interesting termcap strings */
 
