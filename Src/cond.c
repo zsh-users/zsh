@@ -154,7 +154,7 @@ evalcond(Estate state, char *fromtest)
 		    return 2;
 		}
 		if (tracingcond)
-		    tracemodcond(name, strs, ctype == COND_MODI);
+		    tracemodcond(errname, strs, ctype == COND_MODI);
 		return !cd->handler(strs, cd->condid);
 	    }
 	    else {
@@ -181,7 +181,7 @@ evalcond(Estate state, char *fromtest)
 			return 2;
 		    }
 		    if (tracingcond)
-			tracemodcond(name, strs, ctype == COND_MODI);
+			tracemodcond(errname, strs, ctype == COND_MODI);
 		    return !cd->handler(strs, cd->condid);
 		} else {
 		    zwarnnam(fromtest,

@@ -457,6 +457,16 @@ F:scenario if you encounter it.
 >in conjunction: 3
 ?(eval):6: no such option: invalidoption
 
+  if zmodload zsh/example &> /dev/null; then
+    function -T { [[ -len foo 3 ]] }
+    function -T { [[ ex -ex ample ]] }
+  else
+    ZTST_skip='the zsh/example module is not available'
+  fi
+-:regression test: module condition name untokenised in xtrace output
+?+(anon):0> [[ -len foo 3 ]]
+?+(anon):0> [[ ex -ex ample ]]
+
 %clean
   # This works around a bug in rm -f in some versions of Cygwin
   chmod 644 unmodish
