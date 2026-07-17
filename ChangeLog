@@ -1,5 +1,8 @@
 2026-12-03  Oliver Kiddle  <opk@zsh.org>
 
+	* dana: 54981: Src/cond.c, Test/C02cond.ztst: use untokenised name
+	when tracing module condition
+
 	* dana: 54975: Completion/Darwin/Command/_open,
 	Completion/Darwin/Type/_mac_applications,
 	Completion/Darwin/Type/_retrieve_mac_apps: simplify and merge
