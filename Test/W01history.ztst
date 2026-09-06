@@ -19,6 +19,20 @@
 >print one two three four five six seven eight nine ten one two
 
   PS1= $ZTST_zsh -fis <<<'
+    print huey dewey louie
+    print !!2
+    print /tmp/asdf !#1
+    print test a/one b/two c/three
+    print !?test?4:t
+  '
+0:Numeric word references without a colon
+>huey dewey louie
+>dewey
+>/tmp/asdf /tmp/asdf
+>test a/one b/two c/three
+>three
+
+  PS1= $ZTST_zsh -fis <<<'
     print line one of an arbitrary series
     print issue two for some mystery sequence
     print !-1:5-$

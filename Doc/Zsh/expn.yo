@@ -184,8 +184,11 @@ cindex(word designators, history)
 A word designator indicates which word or words of a given command line are
 to be included in a history reference.  A `tt(:)' usually
 separates the event specification from the word designator.
-It may be omitted only if the word designator begins with a
-`tt(^)', `tt($)', `tt(*)', `tt(-)' or `tt(%)'.
+It may be omitted if the word designator begins with a `tt(^)', `tt($)',
+`tt(*)', `tt(-)' or `tt(%)'.  A numeric word designator may also omit the colon
+after `tt(!!)', `tt(!#)', or a `tt(!?)var(str)tt(?)' event designator, for
+example `tt(!!3)', `tt(!#3)' or `tt(!?)var(str)tt(?3)'.  Note that `tt(!3)'
+refers to event 3 rather than word 3 of the previous event.
 Word designators include:
 
 startsitem()

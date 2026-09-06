@@ -1,5 +1,9 @@
 2026-12-05  Oliver Kiddle  <opk@zsh.org>
 
+	* Éric NICOLAS: 55134: Doc/Zsh/expn.yo, Test/W01history.ztst:
+	Document long-standing behaviour with regard to omission of the
+	colon in history expansions and introduce test coverage.
+
 	* Florian Schmaus: 55299: Src/mem.c: Align heap allocations for
 	pointers too
 
