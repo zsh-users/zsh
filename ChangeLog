@@ -1,3 +1,7 @@
+2026-09-18  Mikael Magnusson  <mikachu@gmail.com>
+
+	* 55140: Src/Zle/compmatch.c: fix pointer math in join_sub
+
 2026-07-15  dana  <dana@dana.is>
 
 	* Shohei YOSHIDA: 54974: Completion/Unix/Command/_vim: Add
