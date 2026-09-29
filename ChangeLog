@@ -1,3 +1,8 @@
+2026-12-31  dana  <dana@dana.is>
+
+	* Phil Hord: 55184: Src/Zle/zle_refresh.c: zle: prevent signal
+	trap re-entrancy during zrefresh
+
 2026-12-30  dana  <dana@dana.is>
 
 	* Aditya Merchant: 55412: Src/prompt.c,

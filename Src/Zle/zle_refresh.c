@@ -1005,6 +1005,8 @@ zrefresh(void)
     if (inlist)
 	return;
 
+    queue_signals();
+
     /*
      * zrefresh() is called from all over the place, so we can't
      * be sure if the line is metafied for completion or not.
@@ -1784,6 +1786,8 @@ singlelineout:
 
     if (remetafy)
 	metafy_line();
+
+    unqueue_signals();
 }
 
 #define tcinscost(X)   (tccan(TCMULTINS) ? tclen[TCMULTINS] : (X)*tclen[TCINS])
