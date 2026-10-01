@@ -1,3 +1,8 @@
+2026-10-25  Oliver Kiddle  <opk@zsh.org>
+
+	* tiandic: github #184: Completion/Unix/Command/_adb: avoid
+	hard-coded adb command and fix -nosystem description
+
 2026-10-22  Oliver Kiddle  <opk@zsh.org>
 
 	* Ryan Rotter: 55219: Completion/Unix/Command/_git: add new
