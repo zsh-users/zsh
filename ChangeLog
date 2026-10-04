@@ -1,5 +1,8 @@
 2026-12-12  Oliver Kiddle  <opk@zsh.org>
 
+	* Y. Meyer-Norwood: github #186: Completion/Unix/Command/_vim:
+	Add EVi commands to _vim compdef
+
 	* 55339: Completion/Unix/Command/_tmux: update for tmux 3.8
 
 2026-12-08  Daniel Shahaf  <d.s@daniel.shahaf.name>
