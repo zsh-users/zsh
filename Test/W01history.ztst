@@ -128,3 +128,14 @@ F:Check that a history bug introduced by workers/34160 is working again.
 >    5  five\\\\\
 >    6  while false\ndo\ntrue\\n && break\ndone
 >    7  echo one\\ntwo
+
+  mkdir histlock.tmp
+  print 'echo old' >histlock.tmp/hist
+  : >histlock.tmp/hist.LOCK
+  touch -t 200001010000 histlock.tmp/hist.LOCK
+  (unsetopt histfcntllock; fc -R histlock.tmp/hist)
+  [[ -e histlock.tmp/hist.LOCK || -L histlock.tmp/hist.LOCK ]] || print stale lock removed
+  rm -rf histlock.tmp
+0:fc -R removes a stale history lock file
+>stale lock removed
+F:Regression introduced by workers/53257 (monotonic clock vs. lock mtime).

@@ -3149,7 +3149,8 @@ static int lockhistct;
 static int
 checklocktime(char *lockfile, long *sleep_usp, time_t then)
 {
-    time_t now = zmonotime(NULL);
+    /* "then" is the lock file's mtime, so compare with wall-clock time. */
+    time_t now = time(NULL);
 
     if (now + 10 < then) {
 	/* File is more than 10 seconds in the future? */
@@ -3165,9 +3166,9 @@ checklocktime(char *lockfile, long *sleep_usp, time_t then)
 	DPUTS(now < then, "time flowing backwards through history");
 	/*
 	 * Randomise to minimise clashes with shells exiting at the same
-	 * time.
+	 * time.  zsleep_random() takes a monotonic deadline.
 	 */
-	(void)zsleep_random(*sleep_usp, then + 10);
+	(void)zsleep_random(*sleep_usp, zmonotime(NULL) + (then + 10 - now));
 	*sleep_usp <<= 1;
     } else
 	unlink(lockfile);

@@ -1,3 +1,8 @@
+2026-12-15  dana  <dana@dana.is>
+
+	* Mihai Cosma: 55194: Src/hist.c, Test/W01history.ztst:
+	history: fix lock file age check broken by 53257
+
 2026-12-14  Mikael Magnusson  <mikachu@gmail.com>
 
 	* 55277: Src/utils.c, Test/A01grammar.ztst, Test/A04redirect.ztst,
