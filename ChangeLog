@@ -1,5 +1,8 @@
 2026-12-05  Oliver Kiddle  <opk@zsh.org>
 
+	* Xichen Zeng: 55238: Completion/compaudit: avoid defining a
+	global getent fallback
+
 	* Zhai Can: 55322: Completion/Unix/Command/_gpg: fix secret-keys
 	completion mismatch
 

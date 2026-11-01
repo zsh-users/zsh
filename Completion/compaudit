@@ -15,13 +15,13 @@ compaudit() {                           # Define and then call
 emulate -L zsh
 setopt extendedglob
 
-[[ -n $commands[getent] ]] || getent() {
-  if [[ $1 = hosts ]]; then
-    sed 's/#.*//' /etc/$1 | grep -w $2
-  elif [[ $2 = <-> ]]; then
-    grep ":$2:[^:]*$" /etc/$1
+_compaudit_get_group() {
+  if (( $+commands[getent] || $+functions[getent] )); then
+    getent group "$1"
+  elif [[ $1 = <-> ]]; then
+    grep "^[^:]*:[^:]*:${1}:" /etc/group
   else
-    grep "^$2:" /etc/$1
+    grep "^${1}:" /etc/group
   fi
 }
 
@@ -134,9 +134,9 @@ _i_wdirs=( ${^fpath}(N-f:g+w:,-f:o+w:,-^${_i_owners})
 if (( $#_i_wdirs )); then
   local GROUP GROUPMEM _i_pw _i_gid
   if ((UID == EUID )); then
-    getent group $LOGNAME | IFS=: read GROUP _i_pw _i_gid GROUPMEM
+    _compaudit_get_group "$LOGNAME" | IFS=: read GROUP _i_pw _i_gid GROUPMEM
   else
-    getent group $EGID | IFS=: read GROUP _i_pw _i_gid GROUPMEM
+    _compaudit_get_group "$EGID" | IFS=: read GROUP _i_pw _i_gid GROUPMEM
   fi
 
   if [[ $GROUP == $LOGNAME && ( -z $GROUPMEM || $GROUPMEM == $LOGNAME ) ]]
