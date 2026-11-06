@@ -1,3 +1,8 @@
+2026-11-10  Mikael Magnusson  <mikachu@gmail.com>
+
+	* 55247: Src/params.c: check we didn't advance past the end of
+	string in getarg's search loops
+
 2026-11-01  Oliver Kiddle  <opk@zsh.org>
 
 	* 55232: Completion/BSD/Type/_bsd_disks,
