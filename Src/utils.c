@@ -296,7 +296,6 @@ zerrmsg(FILE *file, const char *fmt, va_list ap)
     int olderrno;
     char errbuf[ERRBUFSIZE];
 #endif
-    char *errmsg;
 
     if ((unset(SHINSTDIN) || locallevel) && lineno) {
 #if defined(ZLONG_IS_LONG_LONG) && defined(PRINTF_HAS_LLD)
@@ -353,15 +352,7 @@ zerrmsg(FILE *file, const char *fmt, va_list ap)
 		    errflag |= ERRFLAG_ERROR;
 		    return;
 		}
-		errmsg = strerror(num);
-		/* If the message is not about I/O problems, it looks better *
-		 * if we uncapitalize the first letter of the message        */
-		if (num == EIO)
-		    fputs(errmsg, file);
-		else {
-		    fputc(tulower(errmsg[0]), file);
-		    fputs(errmsg + 1, file);
-		}
+		fputs(strerror(num), file);
 		break;
 	    /* When adding format codes, update the comment above zwarning(). */
 	    }

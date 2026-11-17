@@ -647,7 +647,7 @@
 
   . ./nonexistent
 127: Attempt to "." non-existent file.
-?(eval):.:1: no such file or directory: ./nonexistent
+?(eval):.:1: No such file or directory: ./nonexistent
 
   echo '[[' >bad_syntax
   . ./bad_syntax

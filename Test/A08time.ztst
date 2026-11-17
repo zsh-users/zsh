@@ -99,7 +99,7 @@
 
   time /no/such/commmand
 127:`time' of nonexistent external
-*?*no such file or directory: /no/such/commmand
+*?*No such file or directory: /no/such/commmand
 *?*user*system*cpu*total
 
   ( setopt errexit; time false; print notreached )

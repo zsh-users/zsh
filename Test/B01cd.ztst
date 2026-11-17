@@ -139,7 +139,7 @@ F:something is broken.  But you already knew that.
  pwd2=$(pwd -P)
  [[ $pwd1 = $pwd2 ]] || print "Ooops, changed to directory '$pwd2'"
 0:
-?(eval):cd:3: not a directory: link_to_nonexistent
+?(eval):cd:3: Not a directory: link_to_nonexistent
 
  (unset HOME; ARGV0=sh $ZTST_zsh -c cd)
 1:Implicit cd with unset HOME.
