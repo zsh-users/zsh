@@ -672,3 +672,18 @@ F:support character sets outside the portable 7-bit range.
 ?1) ⚃  
 ?> > 
 >⚃
+
+  (
+    # U+0265 is two bytes in UTF-8.  Where the C library has an upper
+    # case form for it, that is U+A78D: three bytes, two of which need
+    # metafying, so two and a half times as long internally.  Not every
+    # library has it, so check the length and not the result.
+    a=
+    repeat 64 a+=ɥ
+    b=${(U)a}
+    c=${a:u}
+    typeset -u d=$a
+    print ${#a} ${#b} ${#c} ${#d}
+  )
+0:changing case increases multi-byte length
+>64 64 64 64

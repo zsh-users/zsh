@@ -10,6 +10,9 @@
 
 2026-12-18  Oliver Kiddle  <opk@zsh.org>
 
+	* Morgan: security/272: Test/D07multibyte.ztst:
+	test case for case converson that increases multi-byte length
+
 	* unposted: configure.ac: fix for building on illumos where
 	getipnodebyname() is in the nsl library
 
