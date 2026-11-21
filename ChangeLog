@@ -1,5 +1,8 @@
 2026-12-18  Oliver Kiddle  <opk@zsh.org>
 
+	* Mikael: security/278: Src/hist.c: casemodify with multibyte
+	disabled corrupted output
+
 	* unposted: configure.ac: fix for building on illumos where
 	getipnodebyname() is in the nsl library
 
