@@ -1,3 +1,8 @@
+2026-12-19  Mikael Magnusson  <mikachu@gmail.com>
+
+	* security/278: Src/hist.c: casemodify with multibyte disabled
+	corrupted output
+
 2026-12-18  Oliver Kiddle  <opk@zsh.org>
 
 	* unposted: configure.ac: fix for building on illumos where

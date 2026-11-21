@@ -2276,7 +2276,6 @@ casemodify(char *str, int how)
 #endif
 	while (*str) {
 	    int c;
-	    int mod = 0;
 	    if (*str == Meta) {
 		c = (unsigned char) (str[1] ^ 32);
 		str += 2;
@@ -2284,36 +2283,29 @@ casemodify(char *str, int how)
 		c = (unsigned char) *str++;
 	    switch (how) {
 	    case CASMOD_LOWER:
-		if (isupper(c)) {
+		if (isupper(c))
 		    c = tolower(c);
-		    mod = 1;
-		}
 		break;
 
 	    case CASMOD_UPPER:
-		if (islower(c)) {
+		if (islower(c))
 		    c = toupper(c);
-		    mod = 1;
-		}
 		break;
 
 	    case CASMOD_CAPS:
 	    default:		/* shuts up compiler */
-		if (!ialnum(c))
+		if (!ialnum(c)) {
 		    nextupper = 1;
-		else if (nextupper) {
-		    if (islower(c)) {
+		} else if (nextupper) {
+		    if (islower(c))
 			c = toupper(c);
-			mod = 1;
-		    }
 		    nextupper = 0;
 		} else if (isupper(c)) {
 		    c = tolower(c);
-		    mod = 1;
 		}
 		break;
 	    }
-	    if (mod && imeta(c)) {
+	    if (imeta(c)) {
 		*ptr2++ = Meta;
 		*ptr2++ = c ^ 32;
 	    } else
