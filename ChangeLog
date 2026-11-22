@@ -1,5 +1,8 @@
 2026-12-18  Oliver Kiddle  <opk@zsh.org>
 
+	* Daniel: security/279: Src/hist.c: fix overflow in case
+	conversion due to lack of buffer resizing
+
 	* Mikael: security/278: Src/hist.c: casemodify with multibyte
 	disabled corrupted output
 

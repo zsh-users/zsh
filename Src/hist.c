@@ -2183,7 +2183,21 @@ remlpaths(char **junkptr, int count)
 char *
 casemodify(char *str, int how)
 {
-    char *str2 = zhalloc(2 * strlen(str) + 1);
+    /*
+     * In the worst case, each byte of input comprises a character which will
+     * be case-converted to a character whose multibyte encoding (1) is
+     * MB_CUR_MAX bytes long; and (2) consists entirely of bytes that need to
+     * be preceded by a Meta byte each (thus doubling the length of the
+     * result).
+     */
+    const size_t output_bytes_per_input_byte__worst_case =
+#ifdef MULTIBYTE_SUPPORT
+	2 * (isset(MULTIBYTE) ? MB_CUR_MAX : 1)
+#else
+	2
+#endif
+	;
+    char *str2 = zhalloc(output_bytes_per_input_byte__worst_case * strlen(str) + 1);
     char *ptr2 = str2;
     int nextupper = 1;
 
