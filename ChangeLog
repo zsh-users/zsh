@@ -1,5 +1,8 @@
 2026-12-05  Oliver Kiddle  <opk@zsh.org>
 
+	* Florian Schmaus: 55299: Src/mem.c: Align heap allocations for
+	pointers too
+
 	* Florian Schmaus: 55298: Src/mem.c: Check that
 	sizeof(union mem_align) is a power of two
 
