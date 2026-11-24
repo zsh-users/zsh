@@ -5125,10 +5125,10 @@ ztrcmp(char const *s1, char const *s2)
 /* Return the unmetafied length of a metafied string. */
 
 /**/
-mod_export int
+mod_export size_t
 ztrlen(char const *s)
 {
-    int l;
+    size_t l;
 
     for (l = 0; *s; l++) {
 	if (*s++ == Meta) {

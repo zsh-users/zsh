@@ -1,5 +1,8 @@
 2026-12-19  Mikael Magnusson  <mikachu@gmail.com>
 
+	* 55384: Src/hist.c, Src/utils.c: fix buffer overrun in casemod
+	multibyte path
+
 	* security/278: Src/hist.c: casemodify with multibyte disabled
 	corrupted output
 
