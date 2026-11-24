@@ -124,6 +124,13 @@ union mem_align {
 /* Memory available for user data in heap h */
 #define ARENA_SIZEOF(h) ((h)->size - sizeof(struct heap))
 
+/*
+ * Sizes and addresses are rounded to multiples of H_ISIZE (and of M_ALIGN,
+ * which is the same) using bit masks, which only works for powers of two.
+ */
+typedef char mem_align_size_is_power_of_two
+    [(H_ISIZE & (H_ISIZE - 1)) == 0 ? 1 : -1];
+
 /* list of zsh heaps */
 
 static Heap heaps;
