@@ -1,3 +1,8 @@
+2026-11-25  Oliver Kiddle  <opk@zsh.org>
+
+	* 55293, reported by Todd Bruss: Src/Zle/computil.c, Src/prompt.c:
+	fix OOB read in prompt expansion for unterminated sequences
+
 2026-11-19  Oliver Kiddle  <opk@zsh.org>
 
 	* Eisuke Kawashima: github #183: Completion/Unix/Command/_ssh:
