@@ -1,5 +1,8 @@
 2026-12-03  Oliver Kiddle  <opk@zsh.org>
 
+	* Aditya Merchant: github #189: Completion/Solaris/Command/_dladm:
+	fix _dladm show-bridge case item ending in ; instead of ;;
+
 	* Philippe: 55306: Test/..., Test/comptest, Test/ztst.zsh:
 	Use test script specific run directories
 
