@@ -1,5 +1,8 @@
 2026-12-03  Oliver Kiddle  <opk@zsh.org>
 
+	* Aditya Merchant: github #189: Completion/Solaris/Command/_dladm:
+	fix _dladm show-bridge case item ending in ; instead of ;;
+
 	* Sibe Bleuzé: 55312: Completion/Unix/Type/_ssh_hosts:
 	faster config parsing for ssh host completion
 
