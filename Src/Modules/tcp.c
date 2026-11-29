@@ -390,7 +390,7 @@ bin_ztcp(char *nam, char **args, Options ops, UNUSED(int func))
     }
 
     for (opt = "rbi"; *opt; opt++) {
-	if (OPT_ISSET(ops,*opt) && !OPT_ISSET(ops,'l')) {
+	if (OPT_ISSET(ops,(unsigned char) *opt) && !OPT_ISSET(ops,'l')) {
 	    zwarnnam(nam, "-%c is only valid with -l", *opt);
 	    return 1;
 	}

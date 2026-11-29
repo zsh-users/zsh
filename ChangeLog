@@ -1,3 +1,8 @@
+2026-11-29  Mikael Magnusson  <mikachu@gmail.com>
+
+	* 55305: Src/Modules/tcp.c: fix harmless warning about char as
+	array index
+
 2026-11-25  Mikael Magnusson  <mikachu@gmail.com>
 
 	* 55274: configure.ac: include <string.h> in
