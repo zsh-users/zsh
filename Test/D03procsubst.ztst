@@ -1,8 +1,8 @@
 # Tests for process substitution: <(...), >(...) and =(...).
 
 %prep
-  if grep '#define PATH_DEV_FD' $ZTST_testdir/../config.h > /dev/null 2>&1 ||
-     grep '#define HAVE_FIFOS' $ZTST_testdir/../config.h > /dev/null 2>&1; then
+  if grep '#define PATH_DEV_FD' $ZTST_objroot/config.h > /dev/null 2>&1 ||
+     grep '#define HAVE_FIFOS' $ZTST_objroot/config.h > /dev/null 2>&1; then
     mkdir procsubst.tmp
     cd procsubst.tmp
     print 'First\tSecond\tThird\tFourth' >FILE1
@@ -154,7 +154,7 @@
 0:With /proc/self file descriptors must not be tidied up too early
 >argument
 
-  $ZTST_testdir/../Src/zsh -df -o shfileexpansion -c 'cat =(echo hi)'
+  $ZTST_zsh -df -o shfileexpansion -c 'cat =(echo hi)'
 0:EQUALS expansion followed by =(...) (sh ordering) should work
 >hi
 
@@ -170,7 +170,7 @@ F:subshells including pipe LHS do not pass through zexit()
 # Confirm tempfile exists in the function, but not after exit
   () {
     local -x TMPPREFIX=$PWD/exit
-    $ZTST_testdir/../Src/zsh -fc '
+    $ZTST_zsh -fc '
      () {
        print -rC1 -- $TMPPREFIX*
        exit

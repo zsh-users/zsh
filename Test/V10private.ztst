@@ -7,7 +7,7 @@
  else
    # Do not use .tmp here, ztst.zsh will remove it too soon (see %cleanup)
    mkdir private.TMP
-   sed -e 's,# test_zsh_param_private,zmodload zsh/param/private,' < $ZTST_srcdir/B02typeset.ztst > private.TMP/B02
+   sed -e 's,# test_zsh_param_private,zmodload zsh/param/private,' < $ZTST_srcroot/Test/B02typeset.ztst > private.TMP/B02
  fi
 
  setopt TYPESET_TO_UNSET
@@ -147,11 +147,11 @@ F:note "typeset" rather than "private" in output from outer
 
  inner () {
   print $+scalar_test
-  $ZTST_testdir/../Src/zsh -fc 'print X $scalar_test'
+  $ZTST_zsh -fc 'print X $scalar_test'
  }
  () {
   private -x scalar_test=whaat
-  $ZTST_testdir/../Src/zsh -fc 'print X $scalar_test'
+  $ZTST_zsh -fc 'print X $scalar_test'
   inner
   print Y $scalar_test
  }
@@ -163,12 +163,12 @@ F:note "typeset" rather than "private" in output from outer
 
  inner () {
   typeset -p array_test
-  $ZTST_testdir/../Src/zsh -fc 'print X $array_test'
+  $ZTST_zsh -fc 'print X $array_test'
  }
  () {
   local -Pax array_test=(whaat)
   print Y $array_test
-  $ZTST_testdir/../Src/zsh -fc 'print X $array_test'
+  $ZTST_zsh -fc 'print X $array_test'
   inner
  }
 0:exported private behaves like a local, part 2 (arrays do not export)
@@ -179,16 +179,16 @@ F:note "typeset" rather than "private" in output from outer
 
  inner () {
   print $+scalar_test
-  $ZTST_testdir/../Src/zsh -fc 'print X $scalar_test'
+  $ZTST_zsh -fc 'print X $scalar_test'
  }
  () {
   private scalar_test=whaat
   export scalar_test
-  $ZTST_testdir/../Src/zsh -fc 'print X $scalar_test'
+  $ZTST_zsh -fc 'print X $scalar_test'
   inner
   () {
    print $+scalar_test
-   $ZTST_testdir/../Src/zsh -fc 'print X $scalar_test'
+   $ZTST_zsh -fc 'print X $scalar_test'
   }
   print Y $scalar_test
  }
@@ -293,7 +293,7 @@ F:future revision will create a global with this assignment
 0:private parameter may hide a special parameter
 
  if (( UID )); then
-   ZTST_verbose=0 $ZTST_exe +Z -f $ZTST_srcdir/ztst.zsh private.TMP/B02
+   ZTST_verbose=0 $ZTST_zsh +Z -f $ZTST_srcroot/Test/ztst.zsh private.TMP/B02
  else
    ZTST_skip="cannot re-run typeset tests when tests run as superuser"
  fi

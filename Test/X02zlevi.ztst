@@ -3,8 +3,8 @@
 %prep
   ZSH_TEST_LANG=$(ZTST_find_UTF8)
   if ( zmodload zsh/zpty 2>/dev/null ); then
-    . $ZTST_srcdir/comptest
-    comptestinit -v -z $ZTST_testdir/../Src/zsh
+    . $ZTST_comptest
+    comptestinit -v
   else
     ZTST_unimplemented="the zsh/zpty module is not available"
   fi

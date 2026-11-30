@@ -1,25 +1,19 @@
 comptestinit () {
   setopt extendedglob
-  [[ -d $ZTST_testdir/Modules/zsh ]] && module_path=( $ZTST_testdir/Modules )
-  fpath=( $ZTST_srcdir/../Functions/*~*/CVS(/)
-          $ZTST_srcdir/../Completion
-          $ZTST_srcdir/../Completion/*/*~*/CVS(/) )
 
   zmodload zsh/zpty || return $?
 
-  comptest_zsh=${ZSH:-zsh}
   comptest_keymap=e
 
-  while getopts vz: opt; do
+  while getopts v opt; do
     case $opt in
-      z) comptest_zsh="$OPTARG";;
       v) comptest_keymap="v";;
     esac
   done
   (( OPTIND > 1 )) && shift $(( OPTIND - 1 ))
 
   export PS1="<PROMPT>"
-  zpty zsh "$comptest_zsh -f +Z"
+  zpty zsh "${(q)ZTST_zsh} -f +Z"
 
   zpty_read log1 "*<PROMPT>*" || {
     print "first prompt hasn't appeared."
@@ -29,9 +23,9 @@ comptestinit () {
   comptesteval \
 "export LC_ALL=${ZSH_TEST_LANG:-C}" \
 "emulate -R zsh" \
-"export ZDOTDIR=$ZTST_testdir" \
-"module_path=( $module_path )" \
-"fpath=( $fpath )" \
+"export ZDOTDIR=${(q)ZTST_rundir}" \
+"module_path=( ${(@q)module_path} )" \
+"fpath=( ${(@q)fpath} )" \
 "bindkey -$comptest_keymap" \
 'LISTMAX=10000000
 stty 38400 columns 80 rows 24 tabs -icanon -iexten
@@ -157,7 +151,7 @@ comptesteval () {
    {
      # Avoid symlink attacks on the predictable filename
      # TODO: either use =(:) or create this file in the tests' workdir
-     local tmp=${TMPDIR:-/tmp}/comptest.$$
+     local tmp=$ZTST_rundir/comptest.$$
      () {
        setopt localoptions NO_CLOBBER ERR_EXIT
        print -lr - "$@" > $tmp

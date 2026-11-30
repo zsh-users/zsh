@@ -57,10 +57,7 @@
 >Function 1 going
 >Function 2 going
 
-# $ZTST_exe is relative to the parent directory.
-# We ought to fix this in ztst.zsh...
-  (cd ..
-  $ZTST_exe -fc 'TRAPEXIT() { print Exited.; }')
+  $ZTST_zsh -fc 'TRAPEXIT() { print Exited.; }'
 0:EXIT traps on a script
 >Exited.
 
@@ -242,14 +239,14 @@
 # Autoloaded traps are horrid, but unfortunately people expect
 # them to work if we support them.
   echo "print Running exit trap" >TRAPEXIT
-  ${${ZTST_exe##[^/]*}:-$ZTST_testdir/$ZTST_exe} -fc '
+  $ZTST_zsh -fc '
     fpath=(. $fpath)
     autoload TRAPEXIT
     print "Exiting, attempt 1"
     exit
     print "What?"
   '
-  ${${ZTST_exe##[^/]*}:-$ZTST_testdir/$ZTST_exe} -fc '
+  $ZTST_zsh -fc '
     fpath=(. $fpath)
     autoload TRAPEXIT;
     fn() { print Some function }
@@ -457,14 +454,14 @@ F:Shouldn't the error in the trap prevent any further execution?
 0: EXIT trap set in command substitution
 >command substitution exited
 
-   (cd ..; $ZTST_exe -fc 'setopt posixtraps;
+   $ZTST_zsh -fc 'setopt posixtraps;
    TRAPEXIT() { print Exited; }
    fn1() { trap; }
    setopt localtraps # should be ignored by EXIT
    fn2() { TRAPEXIT() { print No, really exited; } }
    fn1
    fn2
-   fn1')
+   fn1'
 0:POSIX_TRAPS option
 >TRAPEXIT () {
 >	print Exited
@@ -474,7 +471,7 @@ F:Shouldn't the error in the trap prevent any further execution?
 >}
 >No, really exited
 
-   (cd ..; $ZTST_exe -fc 'unsetopt posixtraps;
+   $ZTST_zsh -fc 'unsetopt posixtraps;
    echo start program
    emulate sh -c '\''testfn() {
      echo start function
@@ -484,7 +481,7 @@ F:Shouldn't the error in the trap prevent any further execution?
    }'\''
    testfn
    echo program continuing
-   echo end of program')
+   echo end of program'
 0:POSIX_TRAPS effect on EXIT trap is sticky
 >start program
 >start function
@@ -494,7 +491,7 @@ F:Shouldn't the error in the trap prevent any further execution?
 >end of program
 >EXIT TRAP TRIGGERED
 
-   (cd ..; $ZTST_exe -fc '
+   $ZTST_zsh -fc '
      echo entering program
      emulate sh -c '\''trap "echo POSIX exit trap triggered" EXIT'\''
      fn() {
@@ -503,7 +500,7 @@ F:Shouldn't the error in the trap prevent any further execution?
      }
      fn
      echo exiting program
-   ')
+   '
 0:POSIX EXIT trap can have nested native mode EXIT trap
 >entering program
 >entering native zsh function
@@ -511,7 +508,7 @@ F:Shouldn't the error in the trap prevent any further execution?
 >exiting program
 >POSIX exit trap triggered
 
-   (cd ..; $ZTST_exe -fc '
+   $ZTST_zsh -fc '
      echo entering program
      emulate sh -c '\''spt() { trap "echo POSIX exit trap triggered" EXIT; }'\''
      fn() {
@@ -521,7 +518,7 @@ F:Shouldn't the error in the trap prevent any further execution?
      spt
      fn
      echo exiting program
-   ')
+   '
 0:POSIX EXIT trap not replaced if defined within function
 >entering program
 >entering native zsh function
@@ -624,7 +621,7 @@ F:Shouldn't the error in the trap prevent any further execution?
   fn
 1:ERR_RETURN in "else" branch (regression test)
 
-  $ZTST_testdir/../Src/zsh -f =(<<<"
+  $ZTST_zsh -f =(<<<"
   if false; then
     :
   else
@@ -774,7 +771,7 @@ F:Must be tested with a top-level script rather than source or function
   }
   fn
   print In .zshenv'
-  ZDOTDIR=$PWD/zdotdir $ZTST_testdir/../Src/zsh -c 'true'
+  ZDOTDIR=$PWD/zdotdir $ZTST_zsh -c 'true'
 0:ERR_RETURN within initialisation code with special flags
 >Good
 >Better
@@ -1129,7 +1126,7 @@ F:Must be tested with a top-level script rather than source or function
 >''
 >hello
 
-  $ZTST_testdir/../Src/zsh -f =(<<<"
+  $ZTST_zsh -f =(<<<"
     trap handler EXIT
     handler() {
       echoa
@@ -1150,25 +1147,25 @@ F:Must be tested with a top-level script rather than source or function
 >a
 >b
 
-  $ZTST_testdir/../Src/zsh -fc 'fn() { exit 13; }; trap fn EXIT; exit'
+  $ZTST_zsh -fc 'fn() { exit 13; }; trap fn EXIT; exit'
 13:Explicit exit in exit trap overrides status
 
-  $ZTST_testdir/../Src/zsh -fc 'fn() { exit $?+8; }; trap fn EXIT; exit 7'
+  $ZTST_zsh -fc 'fn() { exit $?+8; }; trap fn EXIT; exit 7'
 15:Progated exit status through exit trap
 
-  $ZTST_testdir/../Src/zsh -fc 'fn() { exit 13; }; trap fn EXIT'
+  $ZTST_zsh -fc 'fn() { exit 13; }; trap fn EXIT'
 13:Explicit exit in exit trap overrides implicit exit status
 
-  $ZTST_testdir/../Src/zsh -fc 'fn() { exit 0; }; trap fn EXIT; false'
+  $ZTST_zsh -fc 'fn() { exit 0; }; trap fn EXIT; false'
 0:Explicit exit status 0 in exit trap overrides implicit non-zero status
 
-  $ZTST_testdir/../Src/zsh -f <<<'fn() { exit 13; }; trap fn EXIT; false'
+  $ZTST_zsh -f <<<'fn() { exit 13; }; trap fn EXIT; false'
 13:Exit status from exit trap, script-like path
 
-  $ZTST_testdir/../Src/zsh -f <<<'fn() { exit 0; }; trap fn EXIT; false'
+  $ZTST_zsh -f <<<'fn() { exit 0; }; trap fn EXIT; false'
 0:Explicit exit status overrides implicit: script-like code path
 
- $ZTST_testdir/../Src/zsh -f <<<$'
+ $ZTST_zsh -f <<<$'
  trap \'echo $1; exit; echo $2\' USR1
  fn() {
          echo fn1

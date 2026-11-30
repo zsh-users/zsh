@@ -4,10 +4,10 @@
   if [[ $OSTYPE = cygwin ]]; then
     ZTST_unimplemented="the zsh/zpty module does not work on Cygwin"
   elif ( zmodload zsh/zpty 2>/dev/null ); then
-    . $ZTST_srcdir/comptest
+    . $ZTST_comptest
     mkdir comp.tmp
     cd comp.tmp
-    comptestinit -z $ZTST_testdir/../Src/zsh &&
+    comptestinit &&
     {
       word=$'[^\0]#\0'
       comptesteval \
@@ -21,7 +21,7 @@
 
 %test
  tst_regex /one/ ':first:first:(one)'
- comptesteval "functions _tst >/tmp/hello"
+ comptesteval "functions _tst >$ZTST_rundir/hello"
  comptest $'tst \t'
 0:standalone spec
 >line: {tst one }{}

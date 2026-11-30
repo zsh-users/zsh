@@ -3,10 +3,10 @@
 %prep
   ZSH_TEST_LANG=$(ZTST_find_UTF8)
   if ( zmodload zsh/zpty 2>/dev/null ); then
-    . $ZTST_srcdir/comptest
+    . $ZTST_comptest
     mkdir comp.tmp
     cd comp.tmp
-    comptestinit -z $ZTST_testdir/../Src/zsh &&
+    comptestinit &&
     {
       comptesteval 'compdef _tst tst'
       mkdir dir1 &&
@@ -194,12 +194,12 @@ F:regression test workers/51641
 F:regression test workers/42164
 
 # Depends on path assignment in comptestinit
-  comptesteval "path=( $ZTST_srcdir:A )"
+  comptesteval "path=( $ZTST_srcroot/Test )"
   comptest $'zt\t'
 0:command
 >line: {ztst.zsh }{}
 
-  comptesteval "path=( $ZTST_srcdir:A )"
+  comptesteval "path=( $ZTST_srcroot/Test )"
   comptest $':;zt\t'
 0:command after separator
 >line: {:;ztst.zsh }{}
@@ -364,7 +364,7 @@ F:regression test workers/31611
 >NO:{bat  -- ( [' ']='!' ['"']='#' ['$']=% ['&']=\' ['(']=')' ['*']=+ [,]=- [.]=/}
 >NO:{bay  -- '^@ ^A ^B ^C ^D ^E ^F ^G ^H \t \n ^K ^L ^M ^N ^O ^P ^Q ^R ^S ^T ^U ^}
 
-  comptesteval "path=( $ZTST_srcdir:A )"
+  comptesteval "path=( $ZTST_srcroot/Test )"
   comptesteval 'typeset -H paths=HIDDEN'
   comptest $': $path\t'
 0:verbose doesn't show special or hidden parameter values

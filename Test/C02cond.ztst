@@ -10,17 +10,9 @@
 
   typeset -gi isnfs
   [[ "$(find . -prune -fstype nfs 2>/dev/null)" == "." ]] && isnfs=1
-  if (( isnfs )) &&
-    (cd -q ${ZTST_tmp} >/dev/null 2>&1 &&
-     [[ "$(find . -prune -fstype nfs 2>/dev/null)" != "." ]]); then
-    filetmpprefix=${ZTST_tmp}/condtest-$$-
-    isnfs=0
-  else
-    filetmpprefix=
-  fi
-  newnewnew=${filetmpprefix}newnewnew
-  unmodified=${filetmpprefix}unmodified
-  zlnfs=${filetmpprefix}zlnfs
+  newnewnew=newnewnew
+  unmodified=unmodified
+  zlnfs=zlnfs
 
   touch $unmodified
 
@@ -95,7 +87,7 @@
   [[ -o rcs && ! -o norcs && -o noerrexit && ! -o errexit ]]
 0:-o cond
 
-  if ! grep '#define HAVE_FIFOS' $ZTST_testdir/../config.h; then
+  if ! grep '#define HAVE_FIFOS' $ZTST_objroot/config.h; then
     print -u$ZTST_fd 'Warning: Not testing [[ -p pipe ]] (FIFOs not supported)'
     [[ ! -p zerolength ]]
   else
@@ -201,7 +193,7 @@ F:scenario if you encounter it.
   [[ 1 -lt 2 || 2 -lt 2 && 3 -gt 4 ]]
 0:|| and && in conds
 
-  if ! grep '#define PATH_DEV_FD' $ZTST_testdir/../config.h; then
+  if ! grep '#define PATH_DEV_FD' $ZTST_objroot/config.h; then
     print -u$ZTST_fd "Warning: not testing [[ -e /dev/fd/0 ]] (/dev/fd not supported)"
     true
   else
@@ -209,7 +201,7 @@ F:scenario if you encounter it.
   fi
 0dD:/dev/fd support in conds handled by access
 
-  if ! grep '#define PATH_DEV_FD' $ZTST_testdir/../config.h; then
+  if ! grep '#define PATH_DEV_FD' $ZTST_objroot/config.h; then
     print -u$ZTST_fd "Warning: not testing [[ -O /dev/fd/0 ]] (/dev/fd not supported)"
     true
   else
@@ -293,7 +285,7 @@ F:scenario if you encounter it.
 	fi
       fi
       exit 0'
-      $ZTST_testdir/../Src/zsh -f ./regex_test.sh
+      $ZTST_zsh -f ./regex_test.sh
   fi
 0:regex tests shouldn't crash
 

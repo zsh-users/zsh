@@ -3,10 +3,10 @@
 %prep
 
   if ( zmodload -s zsh/zpty ); then
-    source $ZTST_srcdir/comptest
+    source $ZTST_comptest
     mkdir comp.tmp
     cd comp.tmp
-    comptestinit -z $ZTST_testdir/../Src/zsh && {
+    comptestinit && {
       comptesteval 'compdef _tst tst'
       tst_values() { comptesteval "_tst() { _values ${${(@q+)@}} }" }
     }

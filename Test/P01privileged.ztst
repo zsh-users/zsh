@@ -38,7 +38,7 @@
     return 0
   }
 
-  grep -qE '#define HAVE_SETRES?UID' $ZTST_testdir/../config.h || {
+  grep -qE '#define HAVE_SETRES?UID' $ZTST_objroot/config.h || {
     ZTST_unimplemented='PRIVILEGED tests require setreuid()/setresuid()'
     return 0
   }
@@ -51,7 +51,7 @@
   else
     print -ru$ZTST_fd 'Selecting unprivileged UID:EUID pair automatically'
     # See above for why we do this
-    zmodload -sF zsh/stat b:zstat && euid=${"$( zstat +uid -- $ZTST_testdir )":#0}
+    zmodload -sF zsh/stat b:zstat && euid=${"$( zstat +uid -- $ZTST_rundir )":#0}
     local tmp=$( getent passwd 2> /dev/null || < /etc/passwd )
     # Note: Some awks require -v and its argument to be separate
     ruid=$( awk -F: -v u=${euid:-0} '$3 > 0 && $3 != u { print $3; exit; }' <<< $tmp )
@@ -64,7 +64,7 @@
   else
     print -ru$ZTST_fd 'Selecting unprivileged GID:EGID pair automatically'
     # See above again -- this shouldn't have the same impact as the UID, though
-    zmodload -sF zsh/stat b:zstat && egid=${"$( zstat +gid -- $ZTST_testdir )":#0}
+    zmodload -sF zsh/stat b:zstat && egid=${"$( zstat +gid -- $ZTST_rundir )":#0}
     local tmp=$( getent group 2> /dev/null || < /etc/group )
     # Note: Some awks require -v and its argument to be separate
     rgid=$( awk -F: -v g=${egid:-0} '$3 > 0 && $3 != g { print $3; exit; }' <<< $tmp )
@@ -122,7 +122,7 @@
       opts+=( $1 )
       shift
     done
-    re_exec "$1" "$2" "$3" "$4" $ZTST_exe $opts -fc \
+    re_exec "$1" "$2" "$3" "$4" $ZTST_zsh $opts -fc \
       "MODULE_PATH=${(q)MODULE_PATH}; ${(F)@[5,-1]}"
   }
   #
@@ -191,7 +191,7 @@
 *?zsh:1: failed to change effective group ID: *
 
   local rruid
-  grep -qF '#define HAVE_INITGROUPS' $ZTST_testdir/../config.h || {
+  grep -qF '#define HAVE_INITGROUPS' $ZTST_objroot/config.h || {
     ZTST_skip='initgroups() not available'
     return 1
   }

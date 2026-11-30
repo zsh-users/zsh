@@ -45,9 +45,29 @@ ZTST_find_UTF8 () {
 # Don't propagate variables that are set by default in the shell.
 typeset +x WORDCHARS
 
+# Unset relative paths inherited from the Makefile.
+unset ZTST_srcdir ZTST_exe
+
+# Root directory of the source tree (where file "configure" is located)
+ZTST_srcroot=$0:a:h:h
+
+# Root directory of the object tree (where file "config.h" is located)
+ZTST_objroot=$ZSH_EXEPATH:a:h:h
+
+# Path to the "zsh" binary
+ZTST_zsh=$ZTST_objroot/Src/zsh
+
+# Path to the "comptest" script
+ZTST_comptest=$ZTST_srcroot/Test/comptest
+
 # Set the module load path to correspond to this build of zsh.
 # This Modules directory should have been created by "make check".
-[[ -d Modules/zsh ]] && module_path=( $PWD/Modules )
+module_path=( $ZTST_objroot/Test/Modules )
+
+# Set the function autoload paths to correspond to this build of zsh.
+fpath=( $ZTST_srcroot/Functions/*(/)
+        $ZTST_srcroot/Completion
+        $ZTST_srcroot/Completion/*/*(/) )
 
 # We need to be able to save and restore the options used in the test.
 # We use the $options variable of the parameter module for this.
@@ -66,80 +86,10 @@ done
 # Options set in main script
 ZTST_mainopts=(${(kv)options})
 
-# We run in the current directory, so remember it.
-ZTST_testdir=$PWD
 ZTST_testname=$1
+ZTST_testfile=$1:a
 
 integer ZTST_testfailed=0
-
-# This is POSIX nonsense.  Because of the vague feeling someone, somewhere
-# may one day need to examine the arguments of "tail" using a standard
-# option parser, every Unix user in the world is expected to switch
-# to using "tail -n NUM" instead of "tail -NUM".  Older versions of
-# tail don't support this.
-tail() {
-  emulate -L zsh
-
-  if [[ -z $TAIL_SUPPORTS_MINUS_N ]]; then
-    local test
-    test=$(echo "foo\nbar" | command tail -n 1 2>/dev/null)
-    if [[ $test = bar ]]; then
-      TAIL_SUPPORTS_MINUS_N=1
-    else
-      TAIL_SUPPORTS_MINUS_N=0
-    fi
-  fi
-
-  integer argi=${argv[(i)-<->]}
-
-  if [[ $argi -le $# && $TAIL_SUPPORTS_MINUS_N = 1 ]]; then
-    argv[$argi]=(-n ${argv[$argi][2,-1]})
-  fi
-
-  command tail "$argv[@]"
-}
-
-# The source directory is not necessarily the current directory,
-# but if $0 doesn't contain a `/' assume it is.
-if [[ $0 = */* ]]; then
-  ZTST_srcdir=${0%/*}
-else
-  ZTST_srcdir=$PWD
-fi
-[[ $ZTST_srcdir = /* ]] || ZTST_srcdir="$ZTST_testdir/$ZTST_srcdir"
-
-# Set the function autoload paths to correspond to this build of zsh.
-fpath=( $ZTST_srcdir/../Functions/*~*/CVS(/)
-        $ZTST_srcdir/../Completion
-        $ZTST_srcdir/../Completion/*/*~*/CVS(/) )
-
-: ${TMPPREFIX:=/tmp/zsh}
-ZTST_tmp=${TMPPREFIX}.ztst.$$
-if ! rm -f $ZTST_tmp || ! mkdir -p $ZTST_tmp || ! chmod go-w $ZTST_tmp; then
-  print "Can't create $ZTST_tmp for exclusive use." >&2
-  exit 1
-fi
-# Temporary files for redirection inside tests.
-ZTST_in=${ZTST_tmp}/ztst.in
-# hold the expected output
-ZTST_out=${ZTST_tmp}/ztst.out
-ZTST_err=${ZTST_tmp}/ztst.err
-# hold the actual output from the test
-ZTST_tout=${ZTST_tmp}/ztst.tout
-ZTST_terr=${ZTST_tmp}/ztst.terr
-
-ZTST_cleanup() {
-  cd $ZTST_testdir
-  rm -rf $ZTST_testdir/dummy.tmp $ZTST_testdir/*.tmp(N) ${ZTST_tmp}
-}
-
-# This cleanup always gets performed, even if we abort.  Later,
-# we should try and arrange that any test-specific cleanup
-# always gets called as well.
-##trap 'print cleaning up...
-##ZTST_cleanup' INT QUIT TERM
-# Make sure it's clean now.
-rm -rf dummy.tmp *.tmp
 
 # Report failure.  Note that all output regarding the tests goes to stdout.
 # That saves an unpleasant mixture of stdout and stderr to sort out.
@@ -194,13 +144,33 @@ ZTST_hashmark() {
   (( SECONDS > COLUMNS+1 && (SECONDS -= COLUMNS) ))
 }
 
-if [[ ! -r $ZTST_testname ]]; then
+# Setup test specific run directory and cd into it.
+ZTST_rundir=$ZTST_objroot/Test/rundirs.tmp/${${ZTST_testfile#$ZTST_srcroot/Test/}%.ztst}
+if ! rm -rf $ZTST_rundir || ! mkdir -p $ZTST_rundir || ! chmod go-w $ZTST_rundir; then
+  ZTST_testfailed "can't create $ZTST_rundir for exclusive use."
+  exit 1
+fi
+cd $ZTST_rundir
+
+# Create all temporary files inside the test specific run directory.
+TMPPREFIX=$ZTST_rundir/zsh
+
+# Temporary files for redirection inside tests.
+ZTST_in=${ZTST_rundir}/ztst.in
+# hold the expected output
+ZTST_out=${ZTST_rundir}/ztst.out
+ZTST_err=${ZTST_rundir}/ztst.err
+# hold the actual output from the test
+ZTST_tout=${ZTST_rundir}/ztst.tout
+ZTST_terr=${ZTST_rundir}/ztst.terr
+
+if [[ ! -r $ZTST_testfile ]]; then
   ZTST_testfailed "can't read test file."
   exit 1
 fi
 
 exec {ZTST_fd}>&1
-exec {ZTST_input}<$ZTST_testname
+exec {ZTST_input}<$ZTST_testfile
 
 # The current line read from the test file.
 ZTST_curline=''
@@ -611,7 +581,7 @@ while [[ -z "$ZTST_unimplemented" ]] && ZTST_getsect $ZTST_skipok; do
     (prep) if (( ${ZTST_sects[prep]} + ${ZTST_sects[test]} + \
 	        ${ZTST_sects[clean]} )); then
 	    ZTST_testfailed "\`prep' section must come first"
-	    break   # skip %test and %clean sections, but run ZTST_cleanup
+	    break   # skip %test and %clean sections
 	  fi
 	  ZTST_prep || ZTST_skipok=1
 	  ZTST_sects[prep]=1
@@ -619,7 +589,7 @@ while [[ -z "$ZTST_unimplemented" ]] && ZTST_getsect $ZTST_skipok; do
     (test)
 	  if (( ${ZTST_sects[test]} + ${ZTST_sects[clean]} )); then
 	    ZTST_testfailed "bad placement of \`test' section"
-	    break   # skip %clean section, but run ZTST_cleanup
+	    break   # skip %clean section
 	  fi
           if [[ -z "$ZTST_skipok" ]]; then  # if no error in %prep
             # careful here: we can't execute ZTST_test before || or &&
@@ -649,5 +619,4 @@ if [[ -n "$ZTST_unimplemented" ]]; then
 elif (( ! $ZTST_testfailed )); then
   print "$ZTST_testname: all tests successful."
 fi
-ZTST_cleanup
 exit $(( ZTST_testfailed ))

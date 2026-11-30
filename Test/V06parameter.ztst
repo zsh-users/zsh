@@ -11,7 +11,7 @@
   print $LINENO + $functrace + ${funcsourcetrace}
   ' >sourcedfile
   print -r -- 'print Started functrace.zsh
-  module_path=(./Modules)
+  module_path=(' ${(q)module_path} ')
   print $LINENO + $functrace + ${funcsourcetrace}
   :
   fn() {
@@ -32,7 +32,7 @@
   autofn
   autofn
   . ./sourcedfile' >functrace.zsh
-  $ZTST_testdir/../Src/zsh +Z -f ./functrace.zsh
+  $ZTST_zsh +Z -f ./functrace.zsh
 0q:Function tracing
 >Started functrace.zsh
 >3 + +
@@ -45,7 +45,7 @@
 >In sourced file
 >2 + ./functrace.zsh:22 + ./sourcedfile:0
 
-  print -r -- 'module_path=(./Modules)
+  print -r -- 'module_path=(' ${(q)module_path} ')
   debug_hook() { print $funcfiletrace[1] $functrace[1]; }
   set -o DEBUG_BEFORE_CMD
   trap "debug_hook" DEBUG
@@ -59,7 +59,7 @@
   eval "x=6
   y=7"
   z=8' >rocky3.zsh
-  $ZTST_testdir/../Src/zsh +Z -f ./rocky3.zsh
+  $ZTST_zsh +Z -f ./rocky3.zsh
 0:Eval tracing
 >./rocky3.zsh:5 ./rocky3.zsh:5
 >./rocky3.zsh:10 ./rocky3.zsh:10

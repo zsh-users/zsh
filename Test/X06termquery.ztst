@@ -8,8 +8,8 @@
       typeset +x TERM_PROGRAM
       typeset +x -m .term.\*
       zpty -d
-      zpty zsh "${(q)ZTST_testdir}/../Src/zsh -fiV +Z"
-      zpty -w zsh "module_path=( ${(j< >)${(@q-)module_path}} \$module_path )"
+      zpty zsh "${(q)ZTST_zsh} -fiV +Z"
+      zpty -w zsh "module_path=( ${(@q)module_path} )"
       zpty -w zsh ".term.extensions=( -bracketed-paste -integration )"
       zpty -w zsh "setopt zle"
       zpty -r zsh REPLY $'\e*\r'
@@ -22,8 +22,8 @@
     noninteractive_integration() {
       local REPLY chunk out=
       zpty -d
-      zpty zsh "${(q)ZTST_testdir}/../Src/zsh +i -f"
-      zpty -w zsh "module_path=( ${(j< >)${(@q-)module_path}} \$module_path )"
+      zpty zsh "${(q)ZTST_zsh} +i -f"
+      zpty -w zsh "module_path=( ${(@q)module_path} )"
       zpty -w zsh 'zmodload zsh/zle && print -r -- PAYLOAD'
       zpty -w zsh exit
       while zpty -r zsh chunk; do
