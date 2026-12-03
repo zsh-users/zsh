@@ -1,5 +1,8 @@
 2026-12-03  Oliver Kiddle  <opk@zsh.org>
 
+	* Sibe Bleuzé: 55312: Completion/Unix/Type/_ssh_hosts:
+	faster config parsing for ssh host completion
+
 	* dana: 54981: Src/cond.c, Test/C02cond.ztst: use untokenised name
 	when tracing module condition
 

@@ -22,7 +22,9 @@ if [[ -r $config ]]; then
   local -a match_args
   local idx=1
   while (( idx <= $#lines )); do
-    IFS=$'=\t ' read -r key line <<<"${lines[idx]}"
+    line=${lines[idx]##[[:space:]]#}
+    key=${line%%[=[:space:]]*}
+    line=${${line#$key}##[=[:space:]]#}
     if [[ "$key" == ((#i)match) ]]; then
       match_args=( ${(Z.C.)line} )
       while [[ $#match_args -ge 2 ]]; do
