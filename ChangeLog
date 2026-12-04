@@ -1,5 +1,8 @@
 2026-12-05  Oliver Kiddle  <opk@zsh.org>
 
+	* Zhai Can: 55322: Completion/Unix/Command/_gpg: fix secret-keys
+	completion mismatch
+
 	* 55319: Doc/Zsh/zle.yo, Test/comptest, Test/X01zleemacs.ztst,
 	Test/X02zlevi.ztst, Test/X03zlebindkey.ztst, Test/X05zleincarg.ztst,
 	Test/X08isearch.ztst: tests of incremental history search

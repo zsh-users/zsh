@@ -231,25 +231,21 @@ case "$state" in
   ;;
   secret-keys)
     local secret_keys_lines=(${(f)"$(_call_program secret-keys ${(q)words[1]} ${(q)needed} --list-secret-keys --list-options no-show-photos --with-colons)"})
-    local -a uids emails
-    local i j parts current_uid
-    for (( i = 1; i < ${#secret_keys_lines[@]}; ++i )); do
-      parts=("${(@s.:.)secret_keys_lines[$i]}")
-      if [[ ${parts[1]} == "fpr" ]]; then
-        current_uid="${parts[10]}"
-        until [[ "${${(@s.:.)secret_keys_lines[$i]}[1]}" == "uid" ]] || [[ "${i}" -ge "${#secret_keys_lines[@]}" ]]; do
-          # it can be "grp" or other tokens.
-          # Let's iterate until we found "uid" or face an end of secret keys array
-          i=$((i + 1))
-        done
-        parts=("${(@s.:.)secret_keys_lines[$i]}")
-        while [[ ${parts[1]} == "uid" ]]; do
-          uids+=("${current_uid}")
-          emails+=("${parts[10]}")
-          i=$((i + 1))
-          parts=("${(@s.:.)secret_keys_lines[$i]}")
-        done
-      fi
+    local -a uids emails parts
+    local key_line key_type current_uid
+    for key_line in "${secret_keys_lines[@]}"; do
+      parts=("${(@s.:.)key_line}")
+      case ${parts[1]} in
+        sec) key_type=sec; current_uid="" ;;
+        ssb) key_type=ssb ;;
+        fpr) [[ $key_type == sec ]] && current_uid="${parts[10]}" ;;
+        uid)
+          if [[ -n $current_uid ]]; then
+            uids+=("$current_uid")
+            emails+=("${parts[10]}")
+          fi
+        ;;
+      esac
     done
     _describe -t secret-keys 'secret key' emails uids
   ;;
