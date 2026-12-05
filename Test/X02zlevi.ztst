@@ -41,12 +41,14 @@
   zpty_run 'bindkey -r "\e~"'
   zletest $'\e' $'~aI\e' $'~o\e' \~
 0:swap case on a blank line
+>BEEP: 2
 >BUFFER: i
 >
 >CURSOR: 2
 
   zletest $'\eOword\eO\eraok\ejrxj.rae'
 0:replace character when at end of buffer or newline
+>BEEP: 3
 >BUFFER: ok
 >wxrd
 >e
@@ -131,6 +133,7 @@
 
   zletest $'one two\e03rX$.'
 0:repeat replace chars at the end of the line consumes the replace char
+>BEEP: 1
 >BUFFER: XXX two
 >CURSOR: 6
 
@@ -267,6 +270,7 @@
   print -u $ZTST_fd 'This test may hang the shell when it fails...'
   zletest $'worm\erdhd..'
 0:use of vi-repeat as the motion and repeat after a failed change
+>BEEP: 1
 >BUFFER: wodd
 >CURSOR: 2
 
@@ -369,11 +373,13 @@
 
   zletest $'old\C-w\evyvP'
 0:yank empty selection
+>BEEP: 1
 >BUFFER: old
 >CURSOR: 2
 
   zletest $'old\C-w\evdvP'
 0:delete empty selection
+>BEEP: 1
 >BUFFER: old
 >CURSOR: 2
 

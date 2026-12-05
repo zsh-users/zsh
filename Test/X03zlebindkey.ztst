@@ -41,6 +41,7 @@
   zletest $'$\C-A\e[17~'
   zpty_run 'bindkey -r "\e["'
 0:binding to CSI introduction is not used if a full sequence arrives
+>BEEP: 1
 >BUFFER: $
 >CURSOR: 0
 

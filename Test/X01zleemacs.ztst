@@ -1,0 +1,22 @@
+# Tests of the Emacs mode of ZLE
+
+%prep
+  if ( zmodload zsh/zpty 2>/dev/null ); then
+    . $ZTST_comptest
+    comptestinit
+  else
+    ZTST_unimplemented="the zsh/zpty module is not available"
+  fi
+
+%test
+
+  zpty_run 'print -s 1'
+  zpty_run 'print -s 2'
+  zletest $'34\C-P\C-Px\C-_\C-_\C-_'
+0:Undo history line changes
+>BUFFER: 3
+>CURSOR: 1
+
+%clean
+
+  zmodload -ui zsh/zpty

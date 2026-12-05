@@ -67,6 +67,7 @@
 
   zletest $'0\C-f'
 0:sync-incarg does nothing on unsupported terminals
+>BEEP: 1
 >BUFFER: 0
 >CURSOR: 1
 
@@ -236,6 +237,7 @@
 
   zletest $'0b0\C-p'
 0:decarg fails to produce a negative binary value
+>BEEP: 1
 >BUFFER: 0b0
 >CURSOR: 3
 
@@ -258,6 +260,7 @@
 
   zletest $'0o0\C-p'
 0:decarg fails to produce a negative octal value
+>BEEP: 1
 >BUFFER: 0o0
 >CURSOR: 3
 
@@ -285,6 +288,7 @@
 
   zletest $'0x0\C-p'
 0:decarg fails to produce a negative hexadecimal value
+>BEEP: 1
 >BUFFER: 0x0
 >CURSOR: 3
 
@@ -302,6 +306,7 @@
 
   zletest $'echo 012ab\eF i\C-n'
 0:incarg does nothing when the cursor is placed just to the left of an integer
+>BEEP: 1
 >BUFFER: echo 012ab
 >CURSOR: 4
 
@@ -327,6 +332,7 @@
 
   zletest $'echo 012ab\ei\C-n'
 0:incarg does nothing when the cursor is placed more than a single letter away to the right
+>BEEP: 1
 >BUFFER: echo 012ab
 >CURSOR: 9
 
@@ -414,11 +420,13 @@
 
   zletest $'echo 012ab\eFa\C-n'
 0:vim-incarg does nothing when the cursor is placed to the right of an integer
+>BEEP: 1
 >BUFFER: echo 012ab
 >CURSOR: 8
 
   zletest $'echo 012ab\ei\C-n'
 0:vim-incarg does nothing when the cursor is placed more than a single letter away to the right
+>BEEP: 1
 >BUFFER: echo 012ab
 >CURSOR: 9
 
@@ -426,6 +434,7 @@
 
   zletest $'echo 012ab\eF \C-e'
 0:vim-backward-incarg does nothing when the cursor is placed just to the left of an integer
+>BEEP: 1
 >BUFFER: echo 012ab
 >CURSOR: 4
 

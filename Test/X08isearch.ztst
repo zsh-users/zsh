@@ -1,0 +1,256 @@
+# Tests of incremental history search
+
+%prep
+  if ( zmodload zsh/zpty 2>/dev/null ); then
+    . $ZTST_comptest
+    comptestinit
+    comptesteval \
+      'unsetopt promptsp promptcr' \
+      'setopt extendedglob' \
+      '.term.extensions=( -bracketed-paste -integration )' \
+      'tcfunc() {}' \
+      'zle -T tc tcfunc' \
+      'd4() { zle history-incremental-search-backward "d4" }' \
+      'zle -N d4' \
+      'bindkey "\ed" d4' \
+      'bindkey -a / history-incremental-search-backward' \
+      'bindkey "^Xr" history-incremental-pattern-search-backward' \
+      'bindkey "^Xs" history-incremental-pattern-search-forward' \
+      'bindkey -M isearch "^^" accept-search' \
+      'bindkey -M isearch "^\\" vi-repeat-search' \
+      'bindkey -M isearch "^?" vi-rev-repeat-search' \
+      'unsetopt flowcontrol' \
+      'zshaddhistory() { false }' \
+      'POSTEDIT="<END>"' \
+      'fc -p' \
+      'print -s r__R' \
+      $'print -s cont\C-rol' \
+      'print -s twin' \
+      'print -s intw' \
+      'print -s E5F6' \
+      'print -s twin' \
+      'print -s c3d4' \
+      'print -s a1b2' \
+      'print -s a1' \
+      'print -s b2'
+  else
+    ZTST_unimplemented="the zsh/zpty module is not available"
+  fi
+
+%test
+
+  zletest $'old\C-r1'
+0:Backward search
+>BUFFER: a1
+>CURSOR: 1
+
+  zletest $'old\C-p\C-p\C-s2'
+0:Forward search
+>BUFFER: b2
+>CURSOR: 2
+
+  zletest $'initial\C-p\C-p\C-p\C-st'
+0:Forward search to initial line
+>BUFFER: initial
+>CURSOR: 4
+
+  zletest $'before\C-rxyz'
+0:Failing search
+>BEEP: 2
+>BUFFER: before
+>CURSOR: 6
+
+  zletest $'start\C-p\C-p\C-p\C-p\C-r1'
+0:Failing backward search after moving over matches
+>BEEP: 2
+>BUFFER: c3d4
+>CURSOR: 4
+
+  zletest $'\C-rb3'
+0:Stay at previous search point given failing extra characters
+>BEEP: 2
+>BUFFER: b2
+>CURSOR: 0
+
+  zletest $'\C-r2\C-r\C-s'
+0:Change of direction but stay at previous match
+>BUFFER: a1b2
+>CURSOR: 4
+
+  zletest $'\C-p\C-p\C-p\C-s1\C-r'
+0:Change of direction to backwards but stay at previous match
+>BUFFER: a1
+>CURSOR: 1
+
+  zletest $'\C-r2\C-r\C-?'
+0:Vi change of direction immediately searches to next match
+>BUFFER: b2
+>CURSOR: 2
+
+  zletest $'\C-p\C-p\C-p\C-s1\C-?'
+0:Vi change of direction to backwards immediately searches to next match
+>BUFFER: a1b2
+>CURSOR: 1
+
+  zletest $'\C-p\C-p\C-p\C-p\C-s1\C-\\'
+0:Vi search is relative to original (not current) direction
+>BUFFER: a1
+>CURSOR: 2
+
+  zletest $'original\C-a\C-xs*g\e\e'
+0:Match text in the original line
+>BEEP: 1
+>BUFFER: original
+>CURSOR: 4
+
+  zletest $'\C-rf'
+0:Lowercase matches uppercase
+>BUFFER: E5F6
+>CURSOR: 2
+
+  zletest $'\C-rr'
+0:Last match in a line selected first
+>BUFFER: r__R
+>CURSOR: 3
+
+  zletest $'\C-rr\C-r'
+0:Select a second match within a line
+>BUFFER: r__R
+>CURSOR: 0
+
+  zletest $'u\C-rD'
+0:Uppercase only matches uppercase
+>BEEP: 2
+>BUFFER: u
+>CURSOR: 1
+
+  zletest $'i\e2\C-rf'
+0:With numeric argument lowercase only matches lowercase
+>BEEP: 2
+>BUFFER: i
+>CURSOR: 1
+
+  zletest $'\C-rb2\C-r'
+0:Repeat search
+>BUFFER: a1b2
+>CURSOR: 2
+
+  zletest $'old\C-r1b\C-r'
+0:Repeat search fails
+>BEEP: 2
+>BUFFER: a1b2
+>CURSOR: 1
+
+  zletest $'\C-r5F\e\e\C-r\C-r'
+0:Repeat empty search restores last search string
+>BEEP: 3
+>BUFFER: E5F6
+>CURSOR: 1
+
+  zletest $'\C-ra1b\C-h'
+0:Backspace goes back the previous search result
+>BUFFER: a1
+>CURSOR: 0
+
+  zletest $'_\C-r3d4\C-h\C-h\C-h\C-h\C-w\C-h'
+0:Beep each time when deleting past whole search string
+>BEEP: 3
+>BUFFER: _
+>CURSOR: 1
+
+  zletest $'\C-r^a'
+0:Search with anchor
+>BUFFER: a1
+>CURSOR: 0
+
+  zletest $'\C-r^i\C-h\C-hi'
+0:Backspace over anchor cancels it's effect
+>BUFFER: twin
+>CURSOR: 2
+
+  zletest $'b3\e4\C-p\C-xs^b'
+0:Forward (pattern) search with anchor
+>BUFFER: b2
+>CURSOR: 1
+
+  zletest $'\C-xr<->'
+0:Pattern search
+>BEEP: 1
+>BUFFER: b2
+>CURSOR: 1
+
+  zletest $'_\C-xr(no closing'
+0:No repeated beeps for an invalid pattern
+>BEEP: 2
+>BUFFER: _
+>CURSOR: 1
+
+  zletest $'_\C-x*\C-xr'
+0:Repeating the search with a pattern widget doesn't change original matching
+>BEEP: 1
+>BUFFER: _
+>CURSOR: 1
+
+  zletest $'\C-r\C-v\C-r\C-x\C-or'
+0:Search for control character
+>BUFFER: control
+>CURSOR: 5
+
+  zletest $'\C-r5\C-^edit'
+0:accept-search widget
+>BUFFER: Eedit5F6
+>CURSOR: 5
+
+  zletest $'original\C-b\C-b\C-b\C-r4\e\eafter'
+0:Undefined key beeps and leaves isearch with cursor at the start of the match
+>BEEP: 1
+>BUFFER: c3dafter4
+>CURSOR: 8
+
+  zletest $'original\C-rb2\C-gend'
+0:Break out of search to revert to original
+>BEEP: 1
+>BUFFER: originalend
+>CURSOR: 11
+
+  zletest $'\C-xr1#b'
+0:Partial search string found further back in history than final string
+>BUFFER: b2
+>CURSOR: 0
+
+  zletest $'_\C-xr\e[200~1#b\e[201~'
+0:Bracketed paste of search string
+>BUFFER: b2
+>CURSOR: 0
+
+  zletest $'\C-rtwi\C-r\C-p'
+0:Don't find consecutive duplicates even without histfindnodups
+>BEEP: 2
+>BUFFER: E5F6
+>CURSOR: 4
+
+  zletest $'\C-rtw\C-r\C-r\C-n'
+0:Find non-consecutive duplicates
+>BUFFER: intw
+>CURSOR: 4
+
+  zpty_run 'setopt histfindnodups'
+  zletest $'\C-rtw\C-r\C-r\C-n'
+0:Don't find non-consecutive duplicates with histfindnodups
+>BEEP: 2
+>BUFFER: E5F6
+>CURSOR: 4
+
+  zletest $'orig\ed\C-^'
+0:Pass search string as a widget argument
+>BUFFER: c3d4
+>CURSOR: 2
+
+  zletest $'\C-x\C-v/int\C-^ft'
+0:When invoked from vi normal mode, return to it
+>BUFFER: intw
+>CURSOR: 2
+
+%clean
+
+  zmodload -ui zsh/zpty

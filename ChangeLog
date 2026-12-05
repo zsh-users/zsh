@@ -1,3 +1,9 @@
+2026-12-05  Oliver Kiddle  <opk@zsh.org>
+
+	* 55319: Doc/Zsh/zle.yo, Test/comptest, Test/X01zleemacs.ztst,
+	Test/X02zlevi.ztst, Test/X03zlebindkey.ztst, Test/X05zleincarg.ztst,
+	Test/X08isearch.ztst: tests of incremental history search
+
 2026-12-03  Oliver Kiddle  <opk@zsh.org>
 
 	* Aditya Merchant: github #189: Completion/Solaris/Command/_dladm:

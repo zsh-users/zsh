@@ -31,6 +31,7 @@ comptestinit () {
 stty 38400 columns 80 rows 24 tabs -icanon -iexten
 TERM=vt100
 KEYTIMEOUT=1
+ZBEEP="<BEEP>"
 setopt zle
 autoload -U compinit
 compinit -u
@@ -93,11 +94,11 @@ zle -N zle-finish
 zle -N esc-finish
 bindkey "^I" complete-word-with-report
 bindkey "^D" list-choices-with-report
-bindkey "^Z" comp-finish
-bindkey "^X" zle-finish
-bindkey -a "^X" zle-finish
-bindkey "^Y" esc-finish
-bindkey -a "^Y" esc-finish
+bindkey "^Zc" comp-finish
+bindkey "^Zz" zle-finish
+bindkey -a "^Zz" zle-finish
+bindkey "^Ze" esc-finish
+bindkey -a "^Ze" esc-finish
 '
 }
 
@@ -172,7 +173,7 @@ comptesteval () {
 
 comptest () {
   input="$*"
-  zpty -n -w zsh "$input"$'\C-Z'
+  zpty -n -w zsh "$input"$'\C-Zc'
   zpty_read log "*<WIDGET><finish>*<PROMPT>*" || {
     print "failed to invoke finish widget."
     return 1
@@ -205,18 +206,19 @@ comptest () {
 }
 
 zletest () {
-  local first=0
+  local beeps first=0
   for input; do
     # zpty_flush Before zletest
     # sleep for $KEYTIMEOUT
     (( first++ )) && { sleep 2 & } | read -t 0.011 -u 0 -k 1
     zpty -n -w zsh "$input"
   done
-  zpty -n -w zsh $'\C-X'
+  zpty -n -w zsh $'\C-Zz'
   zpty_read log "*<WIDGET><finish>*<PROMPT>*" || {
     print "failed to invoke finish widget."
     return 1
   }
+  (( beeps = "${#${(@As.<BEEP>.)log}}" - 1 )) && print "BEEP: $beeps"
   # zpty_flush After zletest
   print -lr "${(@)${(@ps:\r\n:)log##*<WIDGET><finish>}[2,-2]}"
 }
@@ -228,7 +230,7 @@ osc=$'\x1b\\][ -~]#\x1b\\'
 esctest() {
   local log
   local -a out
-  zpty -n -w zsh "$*"$'\C-Y'
+  zpty -n -w zsh "$*"$'\C-Ze'
   zpty_read log "*<FINISH>*<PROMPT>*" || {
     print "failed to invoke finish widget."
     return 1
