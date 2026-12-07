@@ -1,3 +1,8 @@
+2026-12-08  Daniel Shahaf  <d.s@daniel.shahaf.name>
+
+	* 55331/0001: Doc/Zsh/expn.yo: docs: Clarify and extend the
+	documentation of $(<...)
+
 2026-12-05  Oliver Kiddle  <opk@zsh.org>
 
 	* Florian Schmaus: 55299: Src/mem.c: Align heap allocations for
