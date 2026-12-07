@@ -1916,18 +1916,33 @@ If the option tt(GLOB_SUBST) is set, the result of any unquoted command
 substitution, including the special form just mentioned, is eligible for
 filename generation.
 
-A command with a leading pipe character, enclosed in braces prefixed by
-a dollar sign, as in `tt(${|)...tt(})', is executed in the current shell
+A command enclosed in braces prefixed by a dollar sign, with a pipe character
+following the opening brace with no intervening whitespace, as in
+`tt(${|)...tt(})', is executed in the current shell
 context, rather than in a subshell, and is replaced by the value of the
-parameter tt(REPLY) at the end of the command.  There em(must not) be
-any whitespace between the opening brace and the pipe character.  Any
+parameter tt(REPLY) at the end of the command.
+The value is subject to filename generation in the same way as `tt($LPAR())...tt(RPAR())'.
+Unlike `tt($LPAR())...tt(RPAR())', however, trailing newlines are em(not) deleted,
+and the value is em(not) split on tt(IFS) by default
+(= when the tt(SH_WORD_SPLIT) option has not been set).
+Any
 prior value of tt($REPLY) is saved and restored around this substitution,
 in the manner of a function local parameter.  Other parameters declared
 within the substitution also behave as locals, as if in a function,
-unless `tt(typeset -g)' is used.  Trailing newlines are em(not) deleted
-from the final replacement in this case, and it is subject to filename
-generation in the same way as `tt($LPAR())...tt(RPAR())' but is em(not)
-split on tt(IFS) unless the tt(SH_WORD_SPLIT) option is set.
+unless `tt(typeset -g)' is used.
+
+Intuitively, `var(foo) tt(${|)var(command)tt(}) var(bar)' is similar to:
+example(
+  {
+    # var(save the old value of $REPLY)
+    var(command)
+    {
+      foo $REPLY bar
+    } always {
+      # var(restore the old value of $REPLY)
+    }
+  }
+)
 
 cindex(substitution, command, current shell)
 cindex(substitution, command, non forking)
