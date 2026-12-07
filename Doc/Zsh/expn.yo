@@ -1901,11 +1901,16 @@ substitution is not enclosed in double quotes, the output is broken
 into words using the tt(IFS) parameter.
 vindex(IFS, use of)
 
-The substitution `tt($LPAR()cat) var(foo)tt(RPAR())' may be replaced
-by the faster `tt($LPAR()<)var(foo)tt(RPAR())'.  In this case var(foo)
+As a special case, the construct `tt($LPAR()<)var(foo)tt(RPAR())' is optimized:
+the shell reads the file var(foo) directly, without forking a subshell
+and running an external command.
+Thus, this construct has the same effect as `tt($LPAR()cat) var(foo)tt(RPAR())'
+but is faster.
+In this construct, var(foo)
 undergoes single word shell expansions (em(parameter expansion),
 em(command substitution) and em(arithmetic expansion)), but not
-filename generation.  No subshell is created.
+filename generation.
+Note that tt(READNULLCMD) is ignored.
 
 If the option tt(GLOB_SUBST) is set, the result of any unquoted command
 substitution, including the special form just mentioned, is eligible for

@@ -1,3 +1,8 @@
+2026-12-08  Daniel Shahaf  <d.s@daniel.shahaf.name>
+
+	* 55331/0001: Doc/Zsh/expn.yo: docs: Clarify and extend the
+	documentation of $(<...)
+
 2026-12-05  Oliver Kiddle  <opk@zsh.org>
 
 	* Éric NICOLAS: 55134: Doc/Zsh/expn.yo, Test/W01history.ztst:
