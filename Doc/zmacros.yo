@@ -43,6 +43,15 @@ DEFINEMACRO(ifzman)(1)()
 DEFINEMACRO(ifnzman)(1)(ARG1)
 DEFINEMACRO(ifztexi)(1)()
 DEFINEMACRO(ifnztexi)(1)(ARG1)
+COMMENT(Add one non-breaking space.)
+COMMENT(This ought to say "nbsp+LPAR()1+RPAR()", using the "nbsp" macro
+documented on yodlmacros(7) (which, according to workers/48613, was added in
+yodl 4.02.00).  However, since neither "nbsp" nor its sibling "bind" was
+recognized by yodl(1) while building this documentation DASH() "apparently
+because we use yodl instead of yodl2man", quoth Mikael DASH() we define this
+as a single non-breaking space, U+00A0; zman.yo and ztexi.yo override this
+definition to use backend-appropriate escape sequences.)
+DEFINEMACRO(znbsp)(0)( )COMMENT(The space is U+00A0, not U+0020.)
 
 IFDEF(DECWSLEVEL)(\
 DECWSLEVEL()\

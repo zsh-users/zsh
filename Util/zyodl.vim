@@ -34,6 +34,7 @@
 "   LPAR()foo 42 foo+RPAR()
 "   chapter(foo (foo) foo)
 "   chapter(foo (foo (foo) foo) foo) bar
+"   foo+znbsp()bar
 "
 "   sitem(foo)(foo (foo) foo)
 "   sitem(foo)(foo (foo) foo)
@@ -87,6 +88,7 @@ syn match   zyodlSpecial "+\?_LPAR_" conceal cchar=(
 syn match   zyodlSpecial "+\?_RPAR_" conceal cchar=)
 syn match   zyodlSpecial "+\?PLUS()" conceal cchar=+
 syn match   zyodlFAQDash "+\?\<emdash()" conceal cchar=—
+syn match   zyodlSpecial "+\?znbsp()" conceal cchar=⎵
  
 "" Highlight groups:
 hi def link zyodlTt Constant

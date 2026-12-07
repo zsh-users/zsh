@@ -10,6 +10,7 @@ TYPEOUT(Zsh Yodl-to-man converter)
 INCLUDEFILE(zmacros)
 redef(ifzman)(1)(ARG1)
 redef(ifnzman)(1)()
+redef(znbsp)(0)(NOTRANS(\ ))
 
 def(CMT)(0)(NOTRANS(.'))
 

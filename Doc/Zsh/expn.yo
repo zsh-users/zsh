@@ -1957,7 +1957,7 @@ after evaluating the expression, var(param) names an array, then array
 expansion rules apply to the final substitution.
 
 A command enclosed in braces preceded by a dollar sign, and set off from
-the braces by whitespace, like `tt(${ )...tt( })', is replaced by its
+the braces by whitespace, like `tt(${)+znbsp()...+znbsp()tt(})', is replaced by its
 standard output.  Like `tt(${|)...tt(})' and unlike
 `tt($LPAR())...tt(RPAR())', the command executes in the current shell
 context with function local behaviors and does not create a subshell.
@@ -1966,14 +1966,14 @@ single trailing newline is stripped unless the substitution is enclosed
 in double quotes.
 
 Intuitively,
-`var(foo) tt(${) var(command) tt(}) var(bar)' is
+`var(foo) tt(${)+znbsp()var(command)+znbsp()tt(}) var(bar)' is
 roughly similar to
 `tt(function+LPAR()+RPAR() {) var(foo) tt($+LPAR()<"$1"+RPAR()) var(bar) tt(} =+LPAR())var(command)tt(RPAR())',
 but without the fork (that `tt(=+LPAR())...tt(+RPAR())' does)
 and the anonymous function,
 and with differences in the treatment of trailing newlines.
 That is,
-`var(foo) tt(${) var(command) tt(}) var(bar)' is roughly similar to:
+`var(foo) tt(${)+znbsp()var(command)+znbsp()tt(}) var(bar)' is roughly similar to:
 
 COMMENT(The use of a temporary file is an implementation detail.)
 example(

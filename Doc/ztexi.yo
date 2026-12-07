@@ -11,6 +11,7 @@ TYPEOUT(Zsh Yodl-to-TeXinfo converter)
 INCLUDEFILE(zmacros)
 redef(ifztexi)(1)(ARG1)
 redef(ifnztexi)(1)()
+redef(znbsp)(0)(NOTRANS(@tie{}))
 
 def(CMT)(0)(NOTRANS(@c))
 

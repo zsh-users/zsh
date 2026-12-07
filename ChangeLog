@@ -1,5 +1,8 @@
 2026-12-08  Daniel Shahaf  <d.s@daniel.shahaf.name>
 
+	* 55331/0004: Doc/Zsh/expn.yo, Doc/zmacros.yo, Doc/zman.yo,
+	Doc/ztexi.yo, Util/zyodl.vim: docs: Use non-breaking spaces
+
 	* 55331/0003: Doc/Zsh/expn.yo: docs: Clarify the documentation
 	of nofork ${ ... } substitutions
 
