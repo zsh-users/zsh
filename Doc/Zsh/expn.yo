@@ -1965,6 +1965,28 @@ Word splitting does not apply unless tt(SH_WORD_SPLIT) is set, but a
 single trailing newline is stripped unless the substitution is enclosed
 in double quotes.
 
+Intuitively,
+`var(foo) tt(${) var(command) tt(}) var(bar)' is
+roughly similar to
+`tt(function+LPAR()+RPAR() {) var(foo) tt($+LPAR()<"$1"+RPAR()) var(bar) tt(} =+LPAR())var(command)tt(RPAR())',
+but without the fork (that `tt(=+LPAR())...tt(+RPAR())' does)
+and the anonymous function,
+and with differences in the treatment of trailing newlines.
+That is,
+`var(foo) tt(${) var(command) tt(}) var(bar)' is roughly similar to:
+
+COMMENT(The use of a temporary file is an implementation detail.)
+example(
+  {
+    var(command) > var(anonymous temporary file)
+    {
+      var(foo) tt("$+LPAR()<)var(anonymous temporary file)tt(+RPAR()") var(bar)
+    } always {
+      rm -- var(anonymous temporary file)
+    }
+  }
+)
+
 Note that because `tt(${|)...tt(})' and the two related substitutions
 must be parsed at once as both string tokens and commands, all other
 braces (`tt({)' or `tt(})') within the command either must be quoted,
