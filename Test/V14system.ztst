@@ -37,9 +37,10 @@
   (
     # Lock file for 1 second in the background.
     lock_flag=$tst_dir/locked1
-    (zsystem flock $tst_dir/file \
-     && touch $lock_flag \
+    (zsystem flock -f lock_fd $tst_dir/file \
+     && : >$lock_flag \
      && zselect -t 100
+     [[ -n $lock_fd ]] && zsystem flock -u $lock_fd
      mv $lock_flag $lock_flag.done) &
     # Wait until sub-shell above has started.
     while ! [[ -f $lock_flag || -f $lock_flag.done ]]; do
@@ -58,9 +59,10 @@ F:This timing test might fail due to process scheduling issues unrelated to zsh.
   (
     # Lock file for 0.5 second in the background.
     lock_flag=$tst_dir/locked2
-    (zsystem flock $tst_dir/file \
-      && touch $lock_flag \
+    (zsystem flock -f lock_fd $tst_dir/file \
+      && : >$lock_flag \
       && zselect -t 50
+      [[ -n $lock_fd ]] && zsystem flock -u $lock_fd
       mv $lock_flag $lock_flag.done) &
     # Wait until sub-shell above has started.
     while ! [[ -f $lock_flag || -f $lock_flag.done ]]; do
@@ -89,9 +91,10 @@ F:This timing test might fail due to process scheduling issues unrelated to zsh.
   (
     # Lock file for 0.5 second in the background.
     lock_flag=$tst_dir/locked3
-    (zsystem flock $tst_dir/file \
-      && touch $lock_flag \
+    (zsystem flock -f lock_fd $tst_dir/file \
+      && : >$lock_flag \
       && zselect -t 50
+      [[ -n $lock_fd ]] && zsystem flock -u $lock_fd
       mv $lock_flag $lock_flag.done) &
     # Wait until sub-shell above has started.
     while ! [[ -f $lock_flag || -f $lock_flag.done ]]; do
@@ -120,9 +123,10 @@ F:This timing test might fail due to process scheduling issues unrelated to zsh.
   (
     # Lock file for 0.25 second in the background.
     lock_flag=$tst_dir/locked4
-    (zsystem flock $tst_dir/file \
-      && touch $lock_flag \
+    (zsystem flock -f lock_fd $tst_dir/file \
+      && : >$lock_flag \
       && zselect -t 25
+      [[ -n $lock_fd ]] && zsystem flock -u $lock_fd
       mv $lock_flag $lock_flag.done) &
     # Wait until sub-shell above has started.
     while ! [[ -f $lock_flag || -f $lock_flag.done ]]; do

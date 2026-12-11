@@ -1,5 +1,8 @@
 2026-12-15  Oliver Kiddle  <opk@zsh.org>
 
+	* Florian Schmaus: 55344: Test/V14system.ztst: Time V14system's
+	flock tests without process start-ups
+
 	* Miller Train: 55362: Src/Zle/zle_utils.c, Test/X01zleemacs.ztst:
 	Finish ZLE undo at the start of the change list
 
