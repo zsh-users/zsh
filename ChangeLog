@@ -1,5 +1,8 @@
 2026-12-15  Oliver Kiddle  <opk@zsh.org>
 
+	* Florian Schmaus: 55341: Src/input.c: replace undefined behaviour
+	two pointers into different objects, one freed, were subtracted
+
 	* Miller Train: 55362: Src/Zle/zle_utils.c:
 	Finish ZLE undo at the start of the change list
 

@@ -479,14 +479,15 @@ inputline(void)
 	 */
 	char *oinbuf = inbuf;
 	int newlen = strlen(ingetcline);
-	int oldlen = (int)(inbufptr - inbuf) + inbufleft;
+	int bufpos = (int)(inbufptr - inbuf);
+	int oldlen = bufpos + inbufleft;
 	if (inbufflags & INP_FREE) {
 	    inbuf = realloc(inbuf, oldlen + newlen + 1);
 	} else {
 	    inbuf = zalloc(oldlen + newlen + 1);
 	    memcpy(inbuf, oinbuf, oldlen);
 	}
-	inbufptr += inbuf - oinbuf;
+	inbufptr = inbuf + bufpos;
 	strcpy(inbuf + oldlen, ingetcline);
 	free(ingetcline);
 	inbufleft += newlen;
