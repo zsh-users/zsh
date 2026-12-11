@@ -1,5 +1,8 @@
 2026-12-15  Oliver Kiddle  <opk@zsh.org>
 
+	* Florian Schmaus: 55345: Test/P01privileged.ztst: Do not report
+	a missing config.h in P01privileged
+
 	* Florian Schmaus: 55344: Test/V14system.ztst: Time V14system's
 	flock tests without process start-ups
 
