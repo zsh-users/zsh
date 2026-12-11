@@ -1,5 +1,8 @@
 2026-12-15  Oliver Kiddle  <opk@zsh.org>
 
+	* Florian Schmaus: 55341: Src/input.c: replace undefined behaviour
+	two pointers into different objects, one freed, were subtracted
+
 	* Florian Schmaus: 55345: Test/P01privileged.ztst: Do not report
 	a missing config.h in P01privileged
 
