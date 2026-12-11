@@ -1,5 +1,8 @@
 2026-12-15  Oliver Kiddle  <opk@zsh.org>
 
+	* Florian Schmaus: 55342: Src/pattern.c: Store both limits of a
+	numeric range contiguously
+
 	* Florian Schmaus: 55341: Src/input.c: replace undefined behaviour
 	two pointers into different objects, one freed, were subtracted
 

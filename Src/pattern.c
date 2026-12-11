@@ -1265,7 +1265,7 @@ patcomppiece(int *flagp, int paren)
     int hash, count;
     union upat up;
     char *nptr, *str0, *ptr, *patprev;
-    zrange_t from = 0, to;
+    zrange_t from = 0, to, range[2];
     char *charstart;
 
     flags = 0;
@@ -1555,9 +1555,15 @@ patcomppiece(int *flagp, int paren)
 	    patparse++;
 	    switch(len) {
 	    case 3:
+		/*
+		 * Add both limits at once: patadd() pads what it adds to
+		 * a multiple of sizeof(union upat), but patmatch() expects
+		 * the upper limit right after the lower one.
+		 */
+		range[0] = from;
+		range[1] = to;
 		starter = patnode(P_NUMRNG);
-		patadd((char *)&from, 0, sizeof(from), 0);
-		patadd((char *)&to, 0, sizeof(to), 0);
+		patadd((char *)range, 0, sizeof(range), 0);
 		break;
 	    case 2:
 		starter = patnode(P_NUMTO);
