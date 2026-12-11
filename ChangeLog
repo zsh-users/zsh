@@ -496,12 +496,6 @@
 	* 54445: Completion/Unix/Type/_terminals: parse termcap
 	and full terminfo source formats to support more systems
 
-	* unposted: Completion/Linux/Command/_selinux: complete files
-	after semanage fcontext -e
-
-	* 54445: Completion/Unix/Type/_terminals: parse termcap
-	and full terminfo source formats to support more systems
-
 2026-05-09  Bart Schaefer  <schaefer@zsh.org>
 
 	* Philippe Altherr: 54374: Src/exec.c Test/C03traps.ztst: Run
