@@ -2445,8 +2445,9 @@ enditem()
 em(Important:) During tt(active-widgets) processing of the paste (after
 tt(paste-init) and before tt(paste-finish)), tt(BUFFER) starts empty and
 history is restricted, so cursor motions, etc., may not pass outside of
-the pasted content.  Text assigned to tt(BUFFER) by the active widgets
-is copied back into tt(PASTED) before tt(paste-finish).
+the pasted content.  Before tt(paste-finish), the widget copies the
+processed text from tt(BUFFER) to tt(PASTED) and restores the command
+line and cursor to their state after tt(paste-init).
 )
 tindex(copy-earlier-word)
 item(tt(copy-earlier-word))(

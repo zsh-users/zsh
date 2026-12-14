@@ -1,5 +1,9 @@
 2026-12-15  Oliver Kiddle  <opk@zsh.org>
 
+	* Miller Train: 55360: Doc/Zsh/contrib.yo,
+	Functions/Zle/bracketed-paste-magic:
+	Undo bracketed-paste-magic edits before fc -P
+
 	* Florian Schmaus: 55342: Src/pattern.c: Store both limits of a
 	numeric range contiguously
 
