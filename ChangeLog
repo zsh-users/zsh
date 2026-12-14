@@ -1,3 +1,8 @@
+2026-12-15  Oliver Kiddle  <opk@zsh.org>
+
+	* Miller Train: 55362: Src/Zle/zle_utils.c:
+	Finish ZLE undo at the start of the change list
+
 2026-12-12  Oliver Kiddle  <opk@zsh.org>
 
 	* Y. Meyer-Norwood: github #186: Completion/Unix/Command/_vim:

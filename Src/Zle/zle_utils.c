@@ -1606,8 +1606,13 @@ undo(char **args)
     handleundo();
     do {
 	struct change *prev = curchange->prev;
-	if(!prev)
+	if (!prev) {
+	    /* A numbered undo can reach the start of the list.
+	     * Finish via setlastline() so the next edit has the right base. */
+	    if (last_change >= 0)
+		break;
 	    return 1;
+	}
 	if (prev->changeno <= last_change)
 	    break;
 	if (prev->changeno <= undo_limitno && !*args)
