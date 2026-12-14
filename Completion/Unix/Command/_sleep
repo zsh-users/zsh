@@ -1,25 +1,40 @@
-#compdef sleep
+#compdef sleep gsleep
 
-local sum inf fraction
-local -a expl units
+local variant sum inf fraction
+local -a expl units args
 
-case $OSTYPE in
+_pick_variant -r variant -b zsh $OSTYPE 0
+
+[[ $service == gsleep ]] && variant=linux-gnu
+
+case $variant in
+  zsh*)
+    args=( -S -S )
+  ;|
+  darwin*|freebsd*|dragonflybsd*|openbsd*|netbsd*|solaris*)
+    args=( -S )
+  ;|
   linux-gnu)
     args=(
       -S
       '--help[display help information]'
       '--version[display version information]'
     )
-  ;& # fall-through
-  solaris*)
-    inf="_phony infinity --"
-  ;& # fall-through
-  darwin*|freebsd*)
+  ;|
+  zsh*|darwin*|freebsd*|dragonfly*|openbsd*|netbsd*|linux-gnu*|solaris*)
+    fraction='-f'
+  ;|
+  zsh*|linux-gnu*|solaris*)
+    inf="_phony inf --"
+  ;|
+  zsh*|darwin*|freebsd*|dragonflybsd*|linux-gnu*)
     units=( :s:seconds m:minutes h:hours d:days )
     sum='*'
-    fraction='-f'
+  ;;
+  solaris*)
+    units=( :s:seconds m:minutes h:hours d:days w:weeks y:years )
   ;;
 esac
 
 _arguments $args \
-  "${sum}:interval:$inf _numbers $fraction -u seconds interval $units"
+  "${sum}: :$inf _numbers $fraction -u seconds interval $units"

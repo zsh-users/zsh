@@ -1,0 +1,22 @@
+COMMENT(!MOD!zsh/sleep
+tt(sleep(1)) as a builtin.
+!MOD!)
+The tt(zsh/sleep) module makes the tt(sleep) command, provided on most
+systems as an external utility, available as a builtin. This can be used
+to make scripts more portable.
+
+startitem()
+findex(sleep)
+cindex(delaying execution)
+cindex(pausing execution)
+cindex(execution, delaying)
+cindex(execution, pausing)
+item(tt(sleep) var(n) ...)(
+Pause for var(n) seconds, where var(n) is either an arithmetic
+expression or a literal number followed by a unit suffix tt(s)
+(seconds), tt(m) (minutes), tt(h) (hours), or tt(d) (days). If multiple
+arguments are given, their values are added together. Each value may be
+integral or fractional, positive or negative, or even infinite. However,
+their sum must be a non-negative number.
+)
+enditem()

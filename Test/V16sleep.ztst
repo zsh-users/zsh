@@ -1,0 +1,78 @@
+%prep
+
+  zmodload -s zsh/sleep ||
+  ZTST_unimplemented='the zsh/sleep module is not available'
+
+%test
+
+  sleep
+  sleep -
+  sleep --
+1:argument count
+?(eval):sleep:1: not enough arguments
+?(eval):sleep:2: not enough arguments
+?(eval):sleep:3: not enough arguments
+
+  (
+    typeset -F SECONDS
+    n= start=$SECONDS
+    for 1 in '' 0 -0 0.0 0s 0m 0h 0d -0d 0e0 0e0s 1-1 0/1 0x0 '2#0' n n+0; do
+      sleep - "$1" || return 1
+    done
+    for 1 2 in '' '' 0 0 1 -1 n n 99d -99d; do
+      sleep - "$1" "$2" || return 1
+    done
+    sleep - 0 '' 1 -1 999 -999 10d -5d -5d n 2-1 -1
+    (( SECONDS - start < 1 ))
+  )
+0:sleep 0
+
+  (
+    typeset -F SECONDS
+    start=$SECONDS
+    for 1 in 0.0001 1/1e4; do
+      sleep - "$1" || return 1
+    done
+    sleep - 10 -9.999 || return 1
+    (( SECONDS - start < 1 ))
+  )
+0:fractional value
+
+  infm= nand= nano=
+  sleep - infm nand nano
+  sleep - -infm -nand -nano # -0 is 0
+0:parameter name like Inf/Nan
+
+  for 1 in 0x 0xx 1a NaN -Inf -1; do
+    sleep - "$1" && return
+  done
+  for 1 2 in Inf -Inf NaN -NaN 1 -Inf -Inf 1; do
+    sleep - "$1" "$2" && return
+  done
+1:invalid value
+?(eval):sleep:2: invalid time interval: 0x
+?(eval):2: bad math expression: operator expected at `x'
+?(eval):sleep:2: invalid time interval: 0xx
+?(eval):sleep:2: invalid time interval: 1a
+?(eval):sleep:2: invalid time interval: NaN
+?(eval):sleep:2: sum of time intervals must be a non-negative number
+?(eval):sleep:2: sum of time intervals must be a non-negative number
+?(eval):sleep:5: sum of time intervals must be a non-negative number
+?(eval):sleep:5: invalid time interval: NaN
+?(eval):sleep:5: sum of time intervals must be a non-negative number
+?(eval):sleep:5: sum of time intervals must be a non-negative number
+
+  (
+    typeset -F SECONDS
+    for 1 in 0.01 0.1; do
+      start=$SECONDS
+      sleep - $1 &&
+      (( SECONDS - start >= $1 && SECONDS - start < 1 )) || return
+    done
+    for 1 2 in 1d -86399.9 '' 0.000001d; do
+      start=$SECONDS
+      sleep - "$1" "$2" &&
+      (( SECONDS - start >= 0.086 && SECONDS - start < 1 )) || return
+    done
+  )
+0:duration
