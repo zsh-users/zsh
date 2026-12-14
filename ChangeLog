@@ -1,3 +1,8 @@
+2026-12-15  Oliver Kiddle  <opk@zsh.org>
+
+	* Miller Train: 55362: Src/Zle/zle_utils.c, Test/X01zleemacs.ztst:
+	Finish ZLE undo at the start of the change list
+
 2026-12-15  dana  <dana@dana.is>
 
 	* Mihai Cosma: 55194: Src/hist.c, Test/W01history.ztst:

@@ -10,6 +10,41 @@
 
 %test
 
+  zpty_run 'autoload -Uz bracketed-paste-magic'
+  zpty_run 'zle -N bracketed-paste bracketed-paste-magic'
+  zletest $'\e[200~abc\e[201~\C-_'
+0:undo a paste on an empty line
+*>BUFFER:[ ]
+>CURSOR: 0
+
+  zpty_run 'bindkey "^X^R" redo'
+  zletest $'\e[200~abc\e[201~\C-_\C-X\C-R'
+  zpty_run 'bindkey -r "^X^R"'
+0:redo the first paste only once
+>BUFFER: abc
+>CURSOR: 3
+
+  zpty_run 'print -s "echo hello"'
+  zletest $'\C-P\e[200~abc\e[201~\C-_'
+  zpty_run 'zle -A .bracketed-paste bracketed-paste'
+0:undo a paste on an unedited history line
+>BUFFER: echo hello
+>CURSOR: 10
+
+  zpty_run 'rollback() { local n=$UNDO_CHANGE_NO; LBUFFER+=x; zle .undo $n }'
+  zpty_run 'zle -N rollback; bindkey "^Xw" rollback'
+  zletest $'a\C-_\C-Xwb'
+  zpty_run 'bindkey -r "^Xw"'
+0:undo to a saved change number succeeds after undoing all edits
+>BUFFER: b
+>CURSOR: 1
+
+  zletest $'\C-_x'
+0:ordinary undo still fails when there is no previous edit
+>BEEP: 1
+>BUFFER: x
+>CURSOR: 1
+
   zpty_run 'print -s 1'
   zpty_run 'print -s 2'
   zletest $'34\C-P\C-Px\C-_\C-_\C-_'
