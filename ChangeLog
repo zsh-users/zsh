@@ -1,5 +1,7 @@
 2026-12-19  Mikael Magnusson  <mikachu@gmail.com>
 
+	* 55364: Test/comptest: fix test hangs introduced in 55319
+
 	* 55384: Src/hist.c, Src/utils.c: fix buffer overrun in casemod
 	multibyte path
 
