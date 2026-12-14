@@ -184,11 +184,12 @@ bracketed-paste-magic() {
 
 	# Restore state
 	zle -K $bpm_keymap
-	fc -P
 	MARK=$bpm_mark
 	REGION_ACTIVE=$bpm_region
 	NUMERIC=$bpm_numeric
+	# Undo the replay before discarding its temporary history.
 	zle .undo $bpm_undo
+	fc -P
 	UNDO_LIMIT_NO=$bpm_limit
     fi
 

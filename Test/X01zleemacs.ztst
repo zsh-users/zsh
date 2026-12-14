@@ -52,6 +52,24 @@
 >BUFFER: 3
 >CURSOR: 1
 
+  zpty_run 'autoload -Uz bracketed-paste-magic url-quote-magic'
+  zpty_run 'zle -N bracketed-paste bracketed-paste-magic'
+  zpty_run 'zle -N self-insert url-quote-magic'
+  zpty_run 'setopt allexport'
+  zletest $'echo \e[200~abc\e[201~'
+  zletest $'echo !\C-B\e[200~https://a/?\e[201~'
+  zletest $'echo !\C-B\e[200~abc\e[201~\C-_'
+  zpty_run 'unsetopt allexport'
+  zpty_run 'zle -A .self-insert self-insert'
+  zpty_run 'zle -A .bracketed-paste bracketed-paste'
+0:bracketed-paste-magic preserves the command line with ALLEXPORT
+>BUFFER: echo abc
+>CURSOR: 8
+>BUFFER: echo https://a/\?!
+>CURSOR: 17
+>BUFFER: echo !
+>CURSOR: 5
+
 %clean
 
   zmodload -ui zsh/zpty
