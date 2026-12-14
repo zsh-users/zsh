@@ -1,3 +1,7 @@
+2026-12-19  Mikael Magnusson  <mikachu@gmail.com>
+
+	* 55364: Test/comptest: fix test hangs introduced in 55319
+
 2026-12-18  Oliver Kiddle  <opk@zsh.org>
 
 	* unposted: Config/version.mk: post-release version bump
