@@ -19,13 +19,15 @@ if (( EUID == 0 || UID == 0 )); then
   return 1
 fi
 
-# clear is missing in some Cygwin configurations (lacking ncurses)
-if ! ( clear >/dev/null 2>/dev/null ); then
-  if zmodload zsh/termcap 2>/dev/null; then
-    clear() { echotc cl; }
-  else
-    clear() { print -n "\e[H\e[J"; }
-  fi
+# clear is missing in some Cygwin configurations (lacking ncurses). Also, with
+# many values of $TERM, ncurses clear will by default use the 'E3' capability to
+# erase the scroll-back buffer, which is annoying, so let's avoid it
+if zmodload -s zsh/termcap; then
+  __zni_clear() { echotc cl; }
+elif (( $+commands[clear] )); then
+  __zni_clear() { clear -x 2> /dev/null || clear; }
+else
+  __zni_clear() { print -n "\e[H\e[J"; }
 fi
 
 # The directory in which to look for and save .zshrc.
@@ -399,7 +401,7 @@ __zni_display_and_edit() {
   fi
 
   while true; do
-    clear
+    __zni_clear
     print -r $1
     # snicker...
     print -r ${(l.${#1}..=.):-}
@@ -448,7 +450,7 @@ $ldisp${(l.$COLUMNS-${#ldisp}-${#rdisp}-1.):-}$rdisp"
 	  rm -f $tmpfile-man
 	fi
 	while true; do
-	  clear
+	  __zni_clear
 	  if [[ -s $tmpfile-man ]]; then
 	    read <$tmpfile-man
 	    print "Option $match[2]:"
@@ -640,7 +642,7 @@ __zni_submenu() {
 
   shift
 
-  clear
+  __zni_clear
   print -r $title
   print -r ${(l.${#title}..=.):-}
 
@@ -816,7 +818,7 @@ Do you wish to run it now [y/n]?"
     print
   else
     while true; do
-      clear
+      __zni_clear
       print "The new completion system (compsys) allows you to complete
 commands, arguments and special shell syntax such as variables.  It provides
 completions for a wide range of commonly used commands in most cases simply
@@ -934,7 +936,7 @@ fi
 
 # skip initial screen if the function was deliberately run by the user.
 if [[ $1 != -f ]]; then
-  clear
+  __zni_clear
   print -r "This is the Z Shell configuration function for new users,
 $myname.
 You are seeing this message because you have no zsh startup files
@@ -1000,7 +1002,7 @@ print -r "Attempting to extract information from manual pages..."
   man zshparam | col -b > $tmpfile-man-param) 2>/dev/null
 
 while true; do
-  clear
+  __zni_clear
   print -nr "Please pick one of the following options:
 
 (1)  Configure settings for history, i.e. command lines remembered
@@ -1064,7 +1066,7 @@ ${install_state[options]:+  ($install_state[options].)}
     ;;
 
     (0)
-    clear
+    __zni_clear
     if (( save )); then
       if [[ -f $zd/.zshrc ]]; then
 	cp $zd/.zshrc $zd/.zshrc.zni &&

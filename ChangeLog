@@ -1,5 +1,8 @@
 2026-12-19  dana  <dana@dana.is>
 
+	* 55371: Functions/Newuser/zsh-newuser-install: improve clear
+	behaviour
+
 	* 55365: Completion/Unix/Command/_sleep, Doc/Makefile.in,
 	Doc/Zsh/mod_sleep.yo, Src/Modules/sleep.c,
 	Src/Modules/sleep.mdd, Test/V16sleep.ztst: zsh/sleep: built-in
