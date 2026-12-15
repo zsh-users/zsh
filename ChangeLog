@@ -1,3 +1,8 @@
+2026-12-16  dana  <dana@dana.is>
+
+	* 55370: Src/init.c, Src/utils.c: fix mail check broken by
+	53257
+
 2026-12-15  Oliver Kiddle  <opk@zsh.org>
 
 	* Miller Train: 55360: Doc/Zsh/contrib.yo, Test/X01zleemacs.ztst,

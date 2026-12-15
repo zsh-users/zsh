@@ -1332,7 +1332,7 @@ setupvals(char *cmd, char *runscript, char *zsh_name)
 #endif
 
     breaks = contflag = loops = ancestor_loops = 0;
-    lastmailcheck = zmonotime(NULL);
+    lastmailcheck = time(NULL);
     locallevel = sourcelevel = 0;
     sfcontext = SFC_NONE;
     trap_return = 0;

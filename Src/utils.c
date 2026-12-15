@@ -1578,7 +1578,7 @@ preprompt(void)
 	return;
 
     /* Check mail */
-    currentmailcheck = zmonotime(NULL);
+    currentmailcheck = time(NULL);
     if (mailcheck &&
 	(zlong) difftime(currentmailcheck, lastmailcheck) > mailcheck) {
 	char *mailfile;
