@@ -10,7 +10,8 @@
 
 [[ _matcher_num -gt 1 || "${#:-$PREFIX$SUFFIX}" -le 1 ]] && return 1
 
-local _comp_correct _correct_expl _correct_group comax cfgacc match
+local -a match mbegin mend
+local _comp_correct _correct_expl _correct_group comax cfgacc
 local oldcontext="${curcontext}" opm="$compstate[pattern_match]"
 integer ret=1
 

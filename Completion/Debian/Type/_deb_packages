@@ -6,7 +6,7 @@ _deb_packages_update_avail () {
   if ( [[ ${+_deb_packages_cache_avail} -eq 0 ]] ||
       _cache_invalid DEBS_avail ) && ! _retrieve_cache DEBS_avail;
   then
-    _deb_packages_cache_avail=(
+    typeset -gaH _deb_packages_cache_avail=(
       ${(f)"$(apt-cache --generate pkgnames 2>/dev/null)"}
     )
 
@@ -19,7 +19,8 @@ _deb_packages_update_installed () {
   if ( [[ ${+_deb_packages_cache_installed} -eq 0 ]] ||
       _cache_invalid DEBS_installed ) && ! _retrieve_cache DEBS_installed;
   then
-    _deb_packages_cache_installed=()
+    typeset -gaH _deb_packages_cache_installed=()
+    local package state
     dpkg --get-selections | while read package state ; do
         [[ $state = (install|hold) ]] && _deb_packages_cache_installed+=$package
     done
@@ -32,7 +33,8 @@ _deb_packages_update_held () {
   if ( [[ ${+_deb_packages_cache_held} -eq 0 ]] ||
       _cache_invalid DEBS_held ) && ! _retrieve_cache DEBS_held;
   then
-    _deb_packages_cache_held=()
+    typeset -gaH _deb_packages_cache_held=()
+    local package state
     dpkg --get-selections | while read package state ; do
         [[ $state = hold ]] && _deb_packages_cache_held+=$package
     done
@@ -45,7 +47,8 @@ _deb_packages_update_deinstalled () {
   if ( [[ ${+_deb_packages_cache_deinstalled} -eq 0 ]] ||
       _cache_invalid DEBS_deinstalled ) && ! _retrieve_cache DEBS_deinstalled;
   then
-    _deb_packages_cache_deinstalled=()
+    typeset -gaH _deb_packages_cache_deinstalled=()
+    local package state
     dpkg --get-selections | while read package state ; do
         [[ $state = deinstall ]] && _deb_packages_cache_deinstalled+=$package
     done
@@ -58,7 +61,8 @@ _deb_packages_update_xinstalled () {
   if ( [[ ${+_deb_packages_cache_xinstalled} -eq 0 ]] ||
       _cache_invalid DEBS_xinstalled ) && ! _retrieve_cache DEBS_xinstalled;
   then
-    _deb_packages_cache_xinstalled=()
+    typeset -gaH _deb_packages_cache_xinstalled=()
+    local package state
     dpkg --get-selections | while read package state ; do
         _deb_packages_cache_xinstalled+=$package
     done
@@ -72,7 +76,7 @@ _deb_packages_update_uninstalled () {
   _deb_packages_update_installed
   if (( ! $+_deb_packages_cache_uninstalled )); then
     # Package lists too large to efficiently diff with zsh expansion
-    _deb_packages_cache_uninstalled=(
+    typeset -gaH _deb_packages_cache_uninstalled=(
       $( print -l $_deb_packages_cache_avail |
          fgrep -xvf =(print -l $_deb_packages_cache_installed) )
     )
@@ -84,7 +88,7 @@ _deb_packages_update_source () {
   if ( [[ ${+_deb_packages_cache_source} -eq 0 ]] ||
       _cache_invalid DEBS_source ) && ! _retrieve_cache DEBS_source;
   then
-    _deb_packages_cache_source=(
+    typeset -gaH _deb_packages_cache_source=(
       # requires apt >= 1.1.8
       # if dpkg --compare-versions "$(dpkg-query --show --showformat '${Version}\n' apt)" '>=' '1.1.8' ; then ...; else ...; fi
       ${(f)"$(/usr/lib/apt/apt-helper cat-file $(apt-get indextargets --format '$(FILENAME)' 'Created-By: Sources' 2>/dev/null) 2>/dev/null | sed -ne 's/^Package: //p' | uniq)"}

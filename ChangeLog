@@ -1,5 +1,13 @@
 2026-12-16  dana  <dana@dana.is>
 
+	* 55376: Completion/Base/Completer/_approximate,
+	Completion/Base/Completer/_match,
+	Completion/Base/Utility/_numbers,
+	Completion/Base/Utility/_store_cache,
+	Completion/Debian/Type/_deb_packages,
+	Completion/Unix/Command/_git, Completion/Unix/Command/_patch,
+	Completion/Unix/Command/_ssh: declare more locals + globals
+
 	* 55370: Src/init.c, Src/utils.c: fix mail check broken by
 	53257
 
