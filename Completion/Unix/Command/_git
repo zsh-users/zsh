@@ -6877,7 +6877,7 @@ _git_commands () {
 
   local -a aliases
   __git_extract_aliases
-  local cmdtype len dup sep
+  local MATCH MBEGIN MEND cmdtype len dup sep
   local -a allcmds allmatching alts disp expl
 
   zstyle -s ":completion:${curcontext}:" list-separator sep || sep=--

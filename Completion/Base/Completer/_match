@@ -20,7 +20,7 @@ local ocsi="$compstate[insert]" ocspi="$compstate[pattern_insert]"
 tmp="${${:-$PREFIX$SUFFIX}#[~=]}"
 [[ "$tmp:q" = "$tmp" ]] && return 1
 
-_old_match_string="$PREFIX$SUFFIX$HISTNO"
+typeset -g _old_match_string="$PREFIX$SUFFIX$HISTNO"
 
 _tags matches original
 

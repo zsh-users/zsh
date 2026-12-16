@@ -38,8 +38,8 @@
 # list of suffixes available to the normal format style
 
 local MATCH MBEGIN MEND
-local desc tag range suffixes suffix suffixfmt pad pat='<->' partial=''
-local -a expl formats
+local desc tag range suffixes suffix suffixfmt pad sep pat='<->' partial=''
+local -a expl disp formats
 local -a default max min keep tags units
 local -i i
 local -A opts

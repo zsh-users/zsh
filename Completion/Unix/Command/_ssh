@@ -4,7 +4,7 @@
 
 _ssh () {
   local curcontext="$curcontext" state line lstate expl suf arg ret=1
-  local args sigargs common common_transfer options algopt tmp p1 file cmn cmds sdesc tdesc
+  local args sigargs common common_transfer options algopt tmp p1 file cmds cmn cms sdesc tdesc
   typeset -A opt_args tsizes
 
   common=(
