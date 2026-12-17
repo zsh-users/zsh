@@ -1,3 +1,8 @@
+2026-12-18  Oliver Kiddle  <opk@zsh.org>
+
+	* 55380: Src/Modules/pcre.c: workaround for newer PCRE headers
+	which have a name clash with an ncurses macro
+
 2026-12-16  dana  <dana@dana.is>
 
 	* 55376: Completion/Base/Completer/_approximate,
