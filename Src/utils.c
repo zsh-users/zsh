@@ -4723,7 +4723,7 @@ spdist(char *s, char *t, int thresh)
     for (p = s, q = t; *p && *q; p++, q++)
 	if (p[0] != q[0] && p[1] == q[1]) {
 	    int t0;
-	    char *z;
+	    const char *z;
 
 	    /* mistyped letter */
 

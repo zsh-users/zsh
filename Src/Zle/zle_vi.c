@@ -1031,7 +1031,7 @@ visetbuffer(char **args)
     ZLE_INT_T ch;
     const ZLE_CHAR_T *match = ZWS("_*+");
     int registermod[] = { MOD_NULL, MOD_PRI, MOD_CLIP };
-    ZLE_CHAR_T *found;
+    const ZLE_CHAR_T *found;
 
     if (*args) {
 	ch = **args;
