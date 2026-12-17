@@ -35,6 +35,9 @@
 
 /**/
 #if defined(HAVE_PCRE2_COMPILE_8) && defined(HAVE_PCRE2_H)
+
+#undef newline /* may be defined in term.h, used as parameter in pcre2.h */
+
 #define PCRE2_CODE_UNIT_WIDTH 8
 #include <pcre2.h>
 
