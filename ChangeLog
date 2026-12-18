@@ -1,5 +1,8 @@
 2026-12-18  Oliver Kiddle  <opk@zsh.org>
 
+	* unposted: configure.ac: fix for building on illumos where
+	getipnodebyname() is in the nsl library
+
 	* 55380: Src/Modules/pcre.c: workaround for newer PCRE headers
 	which have a name clash with an ncurses macro
 

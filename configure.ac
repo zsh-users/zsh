@@ -847,6 +847,7 @@ AC_CACHE_CHECK(if we need to ignore ncurses, zsh_cv_ignore_ncurses,
 esac])
 
 AC_SEARCH_LIBS(getpwnam, nsl)
+AC_SEARCH_LIBS(getipnodebyname, nsl)
 
 dnl I am told that told that unicos reqire these for nis_list
 if test `echo $host_os | sed 's/^\(unicos\).*/\1/'` = unicos; then
