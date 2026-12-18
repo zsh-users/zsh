@@ -909,6 +909,39 @@
 >* (eval):1: unknown file attribute:   *
 >* * *
 
+  if ! ( [[ -n .(#qNu:$USERNAME:) && -n .(#qNu$UID) ]] ) 2> /dev/null; then
+    ZTST_skip='missing getpwnam or strange cwd permissions'
+  elif [[ $UID == 60606 ]]; then
+    ZTST_skip='$UID matches test uid'
+  else
+    echo .(#qNu$UID)
+    echo .(#qNu:$USERNAME:)
+    echo .(#qNu60606)
+    echo .(#qNu:notarealuser12345:)
+  fi
+1:u glob qualifier
+>.
+>.
+>
+?(eval):9: unknown user name: notarealuser12345
+
+  GROUPNAME=$( id -gn -- $USERNAME ) 2> /dev/null
+  if ! ( [[ -n .(#qNg:$GROUPNAME:) && -n .(#qNg$GID) ]] ) 2> /dev/null; then
+    ZTST_skip='missing getgrnam or strange cwd permissions'
+  elif [[ $GID == 60606 ]]; then
+    ZTST_skip='$GID matches test gid'
+  else
+    echo .(#qNg$GID)
+    echo .(#qNg:$GROUPNAME:)
+    echo .(#qNg60606)
+    echo .(#qNg:notarealgroup12345:)
+  fi
+1:g glob qualifier
+>.
+>.
+>
+?(eval):10: unknown group name: notarealgroup12345
+
 # Careful: extendedglob off from this point.
 
   unsetopt extendedglob

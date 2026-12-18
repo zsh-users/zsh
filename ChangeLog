@@ -1,3 +1,8 @@
+2026-12-21  dana  <dana@dana.is>
+
+	* 55382: Src/glob.c, Test/D02glob.ztst: glob: normalise u/g
+	qualifier error messages
+
 2026-12-19  dana  <dana@dana.is>
 
 	* 55371: Functions/Newuser/zsh-newuser-install: improve clear

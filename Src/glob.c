@@ -1487,14 +1487,14 @@ zglob(LinkList list, LinkNode np, int nountok)
 			    if ((pw = getpwnam(unmeta(s + arglen))))
 				data = pw->pw_uid;
 			    else {
-				zerr("unknown username '%s'", s + arglen);
+				zerr("unknown user name: %s", s + arglen);
 				data = 0;
 			    }
 			    *tt = sav;
 #else /* !USE_GETPWNAM */
 			    sav = *tt;
 			    *tt = '\0';
-			    zerr("unable to resolve non-numeric username '%s'", s + arglen);
+			    zerr("unable to resolve non-numeric user name: %s", s + arglen);
 			    *tt = sav;
 			    data = 0;
 #endif /* !USE_GETPWNAM */
@@ -1529,13 +1529,13 @@ zglob(LinkList list, LinkNode np, int nountok)
 			    if ((gr = getgrnam(s + arglen)))
 				data = gr->gr_gid;
 			    else {
-				zerr("unknown group");
+				zerr("unknown group name: %s", s + arglen);
 				data = 0;
 			    }
 			    *tt = sav;
 #else /* !USE_GETGRNAM */
 			    sav = *tt;
-			    zerr("unknown group");
+			    zerr("unable to resolve non-numeric group name: %s", s + arglen);
 			    data = 0;
 #endif /* !USE_GETGRNAM */
 			    if (sav)
