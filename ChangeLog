@@ -1,5 +1,8 @@
 2026-12-18  Oliver Kiddle  <opk@zsh.org>
 
+	* unposted: Config/version.mk, Etc/FAQ.yo, LICENCE, README:
+	release 5.9.3
+
 	* Morgan: security/272: Test/D07multibyte.ztst:
 	test case for case converson that increases multi-byte length
 
