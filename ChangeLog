@@ -1,5 +1,7 @@
 2026-12-18  Oliver Kiddle  <opk@zsh.org>
 
+	* unposted: Config/version.mk: post-release version bump
+
 	* unposted: Config/version.mk, Etc/FAQ.yo, LICENCE, README:
 	release 5.9.3
 
