@@ -851,6 +851,7 @@ if test x$zsh_cv_ignore_ncurses = xno; then
 fi
 
 AC_SEARCH_LIBS(getpwnam, nsl)
+AC_SEARCH_LIBS(getipnodebyname, nsl)
 
 if test "x$dynamic" = xyes; then
   AC_CHECK_LIB(dl, dlopen)

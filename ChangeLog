@@ -1,5 +1,8 @@
 2026-12-18  Oliver Kiddle  <opk@zsh.org>
 
+	* unposted: configure.ac: fix for building on illumos where
+	getipnodebyname() is in the nsl library
+
 	* unposted: Src/Zle/zle_vi.c, Src/utils.c: silence gcc 16 warnings
 
 	* 55380: Src/Modules/pcre.c: workaround for newer PCRE headers
