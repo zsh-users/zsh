@@ -1,5 +1,8 @@
 2026-12-21  dana  <dana@dana.is>
 
+	* 55388: Src/Modules/sleep.c, Test/V16sleep.ztst: sleep: fix
+	handling of '0x'
+
 	* 55382: Src/glob.c, Test/D02glob.ztst: glob: normalise u/g
 	qualifier error messages
 

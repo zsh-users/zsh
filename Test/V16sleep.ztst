@@ -16,7 +16,9 @@
   (
     typeset -F SECONDS
     n= start=$SECONDS
-    for 1 in '' 0 -0 0.0 0s 0m 0h 0d -0d 0e0 0e0s 1-1 0/1 0x0 '2#0' n n+0; do
+    for 1 in \
+      '' 0 -0 0.0 0s 0m 0h 0d -0d 0e0 0e0s 1-1 0/1 0x0 0x -0x +0x '2#0' n n+0
+    do
       sleep - "$1" || return 1
     done
     for 1 2 in '' '' 0 0 1 -1 n n 99d -99d; do
@@ -43,14 +45,13 @@
   sleep - -infm -nand -nano # -0 is 0
 0:parameter name like Inf/Nan
 
-  for 1 in 0x 0xx 1a NaN -Inf -1; do
+  for 1 in 0xx 1a NaN -Inf -1; do
     sleep - "$1" && return
   done
   for 1 2 in Inf -Inf NaN -NaN 1 -Inf -Inf 1; do
     sleep - "$1" "$2" && return
   done
 1:invalid value
-?(eval):sleep:2: invalid time interval: 0x
 ?(eval):2: bad math expression: operator expected at `x'
 ?(eval):sleep:2: invalid time interval: 0xx
 ?(eval):sleep:2: invalid time interval: 1a

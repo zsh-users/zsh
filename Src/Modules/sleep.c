@@ -51,8 +51,10 @@ bin_sleep(char *name, char **argv, UNUSED(Options ops), UNUSED(int func))
 	// for compatibility with other sleep implementations we support values
 	// with units like 1d 12h. these aren't legal arithmetic expressions, so
 	// we can simply scan for them. but we should let matheval() handle Inf
-	// and NaN, in case it's actually a parameter name
-	if (sscanf(arg, "%lf%c%c", &mn.u.d, &unit, &junk) == 2 &&
+	// and NaN, in case it's actually a parameter name. also let it handle
+	// '0x', since glibc sscanf() chokes on it (contra posix imo)
+	if (strcasecmp(arg + (*arg == '-' || *arg == '+'), "0x") &&
+		sscanf(arg, "%lf%c%c", &mn.u.d, &unit, &junk) == 2 &&
 		!isinf(mn.u.d) && !isnan(mn.u.d)) {
 	    switch (unit) {
 		case 'd': mn.u.d *= 24; /* FALLTHROUGH */
