@@ -135,6 +135,8 @@ non-interactively.
 The completion helper _call_program learnt two new options, -q and -Q,
 to quote its arguments before passing them to eval.
 
+The new zsh/sleep module provides sleep(1) as a builtin.
+
 Changes from 5.8.1 to 5.9
 -------------------------
 
