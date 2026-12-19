@@ -496,8 +496,11 @@ nicechar_sel(int c, int quotable)
     if (imeta(c)) {
 	*s++ = Meta;
 	*s++ = c ^ 32;
-    } else
+    } else {
+	if (quotable && (c == '\\' || c == '\''))
+	    *s++ = '\\';
 	*s++ = c;
+    }
     *s = 0;
     return buf;
 }
@@ -665,6 +668,8 @@ wcs_nicechar_sel(wchar_t c, size_t *widthp, char **swidep, int quotable)
 	return buf;
     }
 
+    if (quotable && (c == L'\\' || c == L'\''))
+	*s++ = '\\';
     if (widthp) {
 	int wcw = WCWIDTH(c);
 	*widthp = (s - buf);

@@ -1,5 +1,8 @@
 2026-12-28  dana  <dana@dana.is>
 
+	* Brad Town: 55385: Src/utils.c, Test/A03quoting.ztst: Add \
+	after - to \C-\, \M-\, and \M-' sequences
+
 	* Anthony Heading: 55404: Src/Modules/parameter.c,
 	Test/V06parameter.ztst: Fix double metafication when assigning
 	to functions array

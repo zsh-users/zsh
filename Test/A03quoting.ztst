@@ -83,3 +83,15 @@
  print -r ${(q+)foo}
 0:Extended minimal quoting of quotes and backslashes
 >$'one\\two\n\'buckle\'\tmy\\shoe\n'
+
+ local foo=$'\x1C\x9C\xA7\xDC'
+ out=$(declare -p foo)
+ print -r -- "$out"
+ print -r -- "${(q+)foo}"
+ unset foo
+ eval "$out"
+ [[ $foo == $'\x1C\x9C\xA7\xDC' ]] && print OK
+0:Quoting control/meta characters that map to backslash or single quote
+>typeset foo=$'\C-\\\M-\C-\\\M-\'\M-\\'
+>$'\C-\\\M-\C-\\\M-\'\M-\\'
+>OK
