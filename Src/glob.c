@@ -583,7 +583,7 @@ scanner(Complist q, int shortcircuit)
 	int dirs = !!q->next;
 	DIR *lock = opendir(fn);
 	char *subdirs = NULL;
-	int subdirlen = 0;
+	size_t subdirlen = 0, subdircap = 0;
 
 	if (lock == NULL)
 	    return;
@@ -655,8 +655,14 @@ scanner(Complist q, int shortcircuit)
 			    continue;
 		    }
 		    l = strlen(fn) + 1;
-		    subdirs = hrealloc(subdirs, subdirlen, subdirlen + l
-				       + sizeof(int));
+		    /* Other heap allocations can prevent hrealloc() from
+		     * extending the buffer in place.  Grow geometrically so
+		     * even retained copies take linear space in total. */
+		    if (subdirlen + l + sizeof(int) > subdircap) {
+			size_t cap = 2 * (subdirlen + l + sizeof(int));
+			subdirs = hrealloc(subdirs, subdircap, cap);
+			subdircap = cap;
+		    }
 		    strcpy(subdirs + subdirlen, fn);
 		    subdirlen += l;
 		    /* store the count of errors made so far, too */
@@ -689,7 +695,7 @@ scanner(Complist q, int shortcircuit)
 		    return;
 		pathbuf[pathpos = oppos] = '\0';
 	    }
-	    hrealloc(subdirs, subdirlen, 0);
+	    hrealloc(subdirs, subdircap, 0);
 	}
     }
     if (pbcwdsav < pathbufcwd) {
