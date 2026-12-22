@@ -1,5 +1,8 @@
 2026-12-30  dana  <dana@dana.is>
 
+	* David Gold: 55398: Src/prompt.c: one-byte heap overflow in
+	prompt expansion
+
 	* Anthony Heading: 55409: Src/parse.c: traps can confuse short
 	words
 
