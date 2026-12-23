@@ -5,7 +5,7 @@
 
 # Not tested:
 #  -c/-l/-n (options for compctl functions)
-#  -q/-s (needs a tty)
+#  -q (needs a tty)
 
 %test
 
@@ -120,3 +120,32 @@
 >five
 >six
 >
+
+  if zmodload zsh/zpty 2>/dev/null; then
+    script='
+      read "$1" -t 10 "first?hidden:" &&
+      read -r -t 10 "second?visible:" &&
+      [[ $first == one && $second == two ]] && print OK
+    '
+    for flags in -s -rs; do
+      # Start with echo enabled and wait for each prompt before typing.
+      zpty -e reader "${(q)ZTST_testdir}/../Src/zsh -fc ${(qq)script} zsh $flags"
+      {
+        zpty -r -m reader REPLY '*hidden:' &&
+        zpty -w reader one &&
+        zpty -r -m reader before '*visible:' &&
+        zpty -w reader two &&
+        zpty -r -m reader result '*OK' &&
+        print -r -- "${before//$'\r'/}${result//$'\r'/}"
+      } always {
+        zpty -d reader
+      }
+    done
+  else
+    ZTST_skip="the zsh/zpty module is not available"
+  fi
+0:read -s suppresses terminal echo and restores it for the next read
+>visible:two
+>OK
+>visible:two
+>OK
