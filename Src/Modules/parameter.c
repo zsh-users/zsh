@@ -300,8 +300,6 @@ setfunction(char *name, char *val, int dis)
     Eprog prog;
     int sn;
 
-    val = metafy(val, strlen(val), META_REALLOC);
-
     prog = parse_string(val, 1);
 
     if (!prog || prog == &dummy_eprog) {

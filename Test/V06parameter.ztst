@@ -92,6 +92,10 @@
 >foo
 >bar
 
+ functions[f]='print 出'; f
+0:non-ASCII character in an assignment to the functions array
+>出
+
   for 1 in hash_cmds no_hash_cmds; do
     (
       setopt no_hash_list_all $1

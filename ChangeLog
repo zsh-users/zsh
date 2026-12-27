@@ -1,5 +1,9 @@
 2026-12-28  dana  <dana@dana.is>
 
+	* Anthony Heading: 55404: Src/Modules/parameter.c,
+	Test/V06parameter.ztst: Fix double metafication when assigning
+	to functions array
+
 	* Piotr S.: 55400: Test/B04read.ztst: Test that read -s
 	suppresses and restores terminal echo
 
