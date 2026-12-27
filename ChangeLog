@@ -1,5 +1,8 @@
 2026-12-28  dana  <dana@dana.is>
 
+	* Anthony Heading: 55402: Test/A03quoting.ztst,
+	Test/D07multibyte.ztst: fix multi-byte test cases from w/55385
+
 	* Brad Town: 55385: Src/utils.c, Test/A03quoting.ztst: Add \
 	after - to \C-\, \M-\, and \M-' sequences
 

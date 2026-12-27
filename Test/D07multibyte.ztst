@@ -580,6 +580,13 @@ F:This is considered a bugfix in zsh
 >ホ
 >'She said "ホ".  I said "You can'\''t '\''ホ'\'' me!'
 
+  local foo=$'\xA7\xDC'
+  declare -p foo
+  print -r -- "${(q+)foo}"
+0:Quoting high bytes that map to backslash or single quote
+>typeset foo=$'\M-\'\M-\\'
+>$'\M-\'\M-\\'
+
 #  This will silently succeed if zsh/parameter isn't available
   (zmodload zsh/parameter >/dev/null 2>&1
   f() {
