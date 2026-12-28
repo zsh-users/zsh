@@ -2189,9 +2189,9 @@ output_highlight(zattr atr, zattr mask, char *buf)
 	threebits &= threebits - 1; /* can't be both bold and faint */
 	threebits &= threebits - 1; /* strip next bit to allow one "no" entry */
 
-	if (threebits) { /* more remain - shorter to start with "none" */
+	if (threebits) { /* more remain - shorter to start with "reset" */
 	    mask &= atr; /* mark unset bits from atr as done */
-	    atrlen = 4;
+	    atrlen = 5;
 	    if (buf) {
 		strcpy(ptr, "reset");
 		ptr += 5;
