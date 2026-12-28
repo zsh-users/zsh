@@ -1,3 +1,8 @@
+2026-12-30  dana  <dana@dana.is>
+
+	* Anthony Heading: 55409: Src/parse.c: traps can confuse short
+	words
+
 2026-12-28  dana  <dana@dana.is>
 
 	* Ezo: 55399: Src/glob.c: glob: avoid quadratic memory use when

@@ -2854,7 +2854,7 @@ freeeprog(Eprog p)
 char *
 ecgetstr(Estate s, int dup, int *tokflag)
 {
-    static char buf[4];
+    char buf[4];
     wordcode c = *s->pc++;
     char *r;
 
