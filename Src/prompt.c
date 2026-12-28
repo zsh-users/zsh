@@ -1895,6 +1895,7 @@ struct highlight {
 
 static const struct highlight highlights[] = {
     { "reset", 0, TXT_ATTR_ALL },
+    { "none", 0, 0 },
     { "bold", TXTBOLDFACE, TXTFAINT },
     { "faint", TXTFAINT, TXTBOLDFACE },
     { "standout", TXTSTANDOUT, 0 },
@@ -2113,9 +2114,10 @@ match_highlight(const char *teststr, zattr *on_var, zattr *setmask, int *layer)
 		    teststr = val;
 		    found = 1;
 		}
-		/* delayed this to the end of the first iteration because
-		 * "noclear" isn't valid */
-		if (hl == highlights && (turn_off = strpfx("no", teststr)))
+		/* delayed this to the end of the second iteration because
+		 * "noreset" isn't valid and "none" starts with "no" */
+		if (!found && hl == highlights + 1 &&
+			(turn_off = strpfx("no", teststr)))
 		    teststr += 2;
 	    }
 	}

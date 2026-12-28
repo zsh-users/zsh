@@ -1,5 +1,9 @@
 2026-12-30  dana  <dana@dana.is>
 
+	* Aditya Merchant: 55411: Src/prompt.c,
+	Test/X04zlehighlight.ztst: Keep what follows "none" in a
+	region_highlight entry
+
 	* David Gold: 55398: Src/prompt.c: one-byte heap overflow in
 	prompt expansion
 
