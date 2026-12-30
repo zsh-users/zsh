@@ -14,6 +14,28 @@
 
 # unposted: Fix inconsistent white space in change log
 92b0e885d6273315602668eb50f25310020fee13
+# 24464: remove trailing whitespace.
+cf416b753e9a123519b63f3e9ce6478a1996bb60
+# 25487: whitespace changes from Mikael Magnusson.
+117d3ded00038b5b3ea65d687e43212f624db527
+# unposted: ChangeLog: put two spaces between name and email, remove non-initial tabs
+7142697448656b473f84607626122215661b525b
+# 29917: Completion/Unix/Command/_ssh: Tabs to spaces.
+3e1146677f48dbeb697c2744266454d14d5289bb
+# Richard Hartmann: 30140: whitespace fix in mplayer completion
+76512cdeb052408bf0bd79dc7cf43261b8c232ad
+# unposted: fix trailing spaces from previous commit
+8ac002dab1d86974c477bd0a899a2a9bbf8b8f72
+# Fix leading whitespace in a comment
+620b915c4e1df33cc5df679408518281cfb81f93
+# remove hard tabs from btrfs completion
+5a8de9087d388d89a586c8a23ec1528e363b2728
+# unposted: Convert spaces to tabs in ChangeLog
+b11f7a7e3028420d027e71713d5ec1cae0451fbb
+# 38426: _baudrates: Use 2 space indentation
+32b5cd9445ebc8e0425a3db07de7fd3dc6381328
+# 40043: fix computil.c indentation (cosmetic)
+e8df1c70560a504e325146d5c239689c7782ce2c
 # unposted: fix indentation (whitespace-only change)
 6c6200520afa0409c5c310cd421f33353c44c61d
 # 45101: Adjust white space
@@ -22,6 +44,10 @@
 4ce66857b71b40a0661df3780ff557f2b0f4cb13
 # 46139: _git: Remove hanging whitespaces
 d839833e4e00ee320a353846eaa235ab952181f0
+# 46174/0002: test harness: Restore indentation after the previous commit. No functional change.
+805b946b53c881717d2188cba994629a79185bac
+# 48466: correct indentation and remove tabs and trailing spaces
+82ba2261abbfa5673fbd5df980c8cbbeb7946653
 # 49435: Remove trailing whitespaces in expn.yo
 02f75cf38699b99340c1d2c8f5a9d9aaf81432e7
 # 54806: reformat interactive tests for readability (whitespace only)
