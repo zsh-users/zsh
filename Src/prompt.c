@@ -991,7 +991,7 @@ static void
 addbufspc(int need)
 {
     need *= 2;   /* for metafication */
-    if((bv->bp - bv->buf) + need > bv->bufspc) {
+    if((bv->bp - bv->buf) + need >= bv->bufspc) {
 	int bo = bv->bp - bv->buf;
 	int bo1 = bv->bp1 ? bv->bp1 - bv->buf : -1;
 	ptrdiff_t bufline_off = bv->bufline ? bv->bufline - bv->buf : -1;
