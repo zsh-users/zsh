@@ -1,5 +1,9 @@
 2027-01-01  dana  <dana@dana.is>
 
+	* Anthony Heading: 55445: Doc/Zsh/mod_system.yo,
+	Src/Modules/system.c, Src/main.c: sysopen: add binary and text
+	modes
+
 	* Anthony Heading: 55439: Src/builtin.c, Test/B07emulate.ztst:
 	emulate -l shouldn't change the emulation mode
 

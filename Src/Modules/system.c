@@ -300,6 +300,12 @@ static struct { const char *name; int oflag; } openopts[] = {
 #ifdef O_NONBLOCK
     { "nonblock", O_NONBLOCK},
 #endif
+#ifdef O_BINARY
+    { "binary", O_BINARY },
+#endif
+#ifdef O_TEXT
+    { "text", O_TEXT },
+#endif
     { "excl", O_EXCL | O_CREAT },
     { "creat", O_CREAT },
     { "create", O_CREAT },

@@ -44,6 +44,12 @@ The tt(-o) option allows various system specific options to be
 specified as a comma-separated list. The following is a list of possible
 options. Note that, depending on the system, some may not be available.
 startitem()
+item(tt(binary))(
+open the file in binary mode, so that line terminators are not
+translated.  This is available only on systems that distinguish binary
+and text modes, such as Cygwin, where the shell otherwise uses text mode
+for files opened only for reading
+)
 item(tt(cloexec))(
 mark file to be closed when other programs are executed (else
 the file descriptor remains open in subshells and forked external
@@ -67,6 +73,11 @@ the file is opened in nonblocking mode
 )
 item(tt(sync))(
 request that writes wait until data has been physically written
+)
+item(tt(text))(
+open the file in text mode, so that a carriage return before a newline
+is removed on reading, and one is added before a newline on writing.
+This is available on the same systems as tt(binary)
 )
 xitem(tt(truncate))
 item(tt(trunc))(

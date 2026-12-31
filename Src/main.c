@@ -57,11 +57,11 @@
  * thus forcing line termination manipulation.  This seems to solve the
  * problem (at least the Test suite runs clean :).
  *
- * Note: this may not work in later implementations.  This will override
- * all mode options passed into open().  Cygwin (really Windows) doesn't
- * support all that much in options, so for now this is OK, but later on
- * it may not, in which case O_TEXT will have to be added to all opens calls
- * appropriately.
+ * Note: this is only a default.  An O_BINARY or O_TEXT flag passed to
+ * open() takes precedence, which is how `sysopen -o binary' obtains the
+ * unmodified contents of a file.  Files opened O_RDWR are not affected.
+ * Later implementations may differ, in which case O_TEXT will have to be
+ * added to all open calls appropriately.
  *
  * This function is actually a hook in the Cygwin runtime which
  * is called before the main of a program.  Because it's part of the program
