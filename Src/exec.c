@@ -6227,10 +6227,9 @@ doshfunc(Shfunc shfunc, LinkList doshargs, int noreturnval)
 	}
 
 	if (opts[LOCALLOOPS]) {
-	    if (contflag)
-		zwarn("`continue' active at end of function scope");
 	    if (breaks)
-		zwarn("`break' active at end of function scope");
+		zwarn("`%s' active at end of function scope",
+		      contflag ? "continue" : "break");
 	    breaks = funcsave->breaks;
 	    contflag = funcsave->contflag;
 	    loops = funcsave->loops;

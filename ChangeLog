@@ -1,5 +1,8 @@
 2027-01-01  dana  <dana@dana.is>
 
+	* Philippe Altherr: 55438: Src/exec.c, Test/E01options.ztst:
+	Avoid duplicate warning for escaping "continue" statements
+
 	* Anthony Heading: 55445: Doc/Zsh/mod_system.yo,
 	Src/Modules/system.c, Src/main.c: sysopen: add binary and text
 	modes

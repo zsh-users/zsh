@@ -1429,47 +1429,46 @@ F:Regression test for workers/41811
 0:PIPE_FAIL causes ERR_RETURN with nested failed pipe
 >Function failed as expected
 
-  for (( i = 0; i < 10; i++ )); do
+  local cmd
+  for cmd in continue break continue break; do
      () {
-        print $i
-        break
+        print $cmd
+        $cmd
+        print func-end
      }
+     print loop-end
   done
 0:NO_LOCAL_LOOPS
->0
+>continue
+>break
 
   () {
       emulate -L zsh
       setopt localloops
-      for (( i = 0; i < 10; i++ )); do
+      local cmd
+      for cmd in continue break continue break; do
 	  () {
               setopt nolocalloops # ignored in parent
-              print $i
-              break
+              print $cmd
+              $cmd
+              print func-end
 	  }
+          print loop-end
       done
-  }
+  } 2>&1
 0:LOCAL_LOOPS
->0
->1
->2
->3
->4
->5
->6
->7
->8
->9
-?(anon):4: `break' active at end of function scope
-?(anon):4: `break' active at end of function scope
-?(anon):4: `break' active at end of function scope
-?(anon):4: `break' active at end of function scope
-?(anon):4: `break' active at end of function scope
-?(anon):4: `break' active at end of function scope
-?(anon):4: `break' active at end of function scope
-?(anon):4: `break' active at end of function scope
-?(anon):4: `break' active at end of function scope
-?(anon):4: `break' active at end of function scope
+>continue
+>(anon):5: `continue' active at end of function scope
+>loop-end
+>break
+>(anon):5: `break' active at end of function scope
+>loop-end
+>continue
+>(anon):5: `continue' active at end of function scope
+>loop-end
+>break
+>(anon):5: `break' active at end of function scope
+>loop-end
 
 # There are further tests for PRIVILEGED in P01privileged.ztst.
  if [[ -o privileged ]]; then
