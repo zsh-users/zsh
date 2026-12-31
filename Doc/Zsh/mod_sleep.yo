@@ -1,5 +1,5 @@
 COMMENT(!MOD!zsh/sleep
-tt(sleep(1)) as a builtin.
+tt(sleep+LPAR()1+RPAR()) as a builtin.
 !MOD!)
 The tt(zsh/sleep) module makes the tt(sleep) command, provided on most
 systems as an external utility, available as a builtin. This can be used
