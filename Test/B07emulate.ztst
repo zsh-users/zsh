@@ -277,6 +277,10 @@ F:Some reserved tokens are handled in alias expansion
 >yes
 >no
 
+ (emulate -l ksh >/dev/null; emulate)
+0:emulate -l does not change the emulation mode
+>zsh
+
   emulate sh -c '
   foo () {
     VAR=foo &&

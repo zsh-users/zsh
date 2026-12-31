@@ -6262,7 +6262,7 @@ bin_emulate(char *nam, char **argv, Options ops, UNUSED(int func))
 	    memcpy(cmdopts, opts, OPT_SIZE);
 	} else
 	    cmdopts = opts;
-	emulate(shname, opt_R, &emulation, cmdopts);
+	emulate(shname, opt_R, opt_l ? &new_emulation : &emulation, cmdopts);
 	if (opt_L)
 	    cmdopts[LOCALOPTIONS] = cmdopts[LOCALTRAPS] =
 		cmdopts[LOCALPATTERNS] = 1;
