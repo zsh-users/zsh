@@ -2100,8 +2100,8 @@ getjob(const char *s, const char *prog)
 	returnval = prevjob;
 	goto done;
     }
-    /* a digit here means we have a job number */
-    if (idigit(*s)) {
+    /* a string of digits here means we have a job number */
+    if (s[strspn(s, "0123456789")] == '\0') {
 	jobnum = atoi(s);
 	if (jobnum > 0 && jobnum <= mymaxjob && myjobtab[jobnum].stat &&
 	    !(myjobtab[jobnum].stat & STAT_SUBJOB) &&

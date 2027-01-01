@@ -1,3 +1,8 @@
+2027-01-02  dana  <dana@dana.is>
+
+	* tiandic: 55449: Src/jobs.c: jobs: treat %string as a job
+	number only if it is all digits
+
 2027-01-01  dana  <dana@dana.is>
 
 	* Philippe Altherr: 55438: Src/exec.c, Test/E01options.ztst:
