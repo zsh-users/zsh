@@ -1,5 +1,7 @@
 2027-01-02  dana  <dana@dana.is>
 
+	* unposted: Test/W02jobs.ztst: jobs: add test for 55449
+
 	* tiandic: 55449: Src/jobs.c: jobs: treat %string as a job
 	number only if it is all digits
 

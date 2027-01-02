@@ -331,6 +331,17 @@
 *>\[[0-9]##\]    continued*
 *>\[[0-9]##\]  + (stopped|suspended)*sleep*
 
+  zpty_start
+  zpty_input '7z() { sleep 10 }'
+  zpty_input '7z &'
+  zpty_line
+  zpty_input 'kill %7z'
+  zpty_line
+  zpty_stop
+0:%string spec with leading digit
+*>\[1\] <->
+*>\[1\]  + terminated*7z
+
 %clean
 
   zmodload -ui zsh/zpty
